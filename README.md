@@ -1,17 +1,18 @@
 # BookShop – Once Upon A Shelf
 
-An online bookstore frontend web application built with **HTML**, **CSS**, and **introductory Vanilla JavaScript**, designed around the project problem statement:
+A full-stack online bookstore web application built with **HTML**, **CSS**, **Vanilla JavaScript**, and a live **Supabase Postgres** backend, designed around the problem statement:
 
 > **Problem Statement:** *Readers need an online platform to search, compare, purchase, and review books.*
 
 ---
 
-## Core Platform Capabilities
+## Live Backend Capabilities (Powered by Supabase)
 
-1. **Search** – Book title search forms on the Home and Browse Books pages, paired with eight browsable subject categories (*Fiction, Science, Technology, Business, Self-Help, Biography, History, and Philosophy*).
-2. **Compare** – Side-by-side HTML comparison tables across multiple pages plus an interactive Two-Book Comparator (`#compare-books`) comparing price, binding format, page count, and reader rating.
-3. **Purchase (Frontend Demo)** – Add-to-Cart confirmation prompts, an interactive sample Shopping Cart (`cart.html`) with quantity/subtotal calculation and `SHELF150` coupon demo, and a validated Checkout demonstration (`checkout.html`).
-4. **Review** – Curated community reader review cards plus interactive *Write a Book Review* forms (`#reader-reviews`) on both the Home and Book Details pages.
+1. **Search (`public.books`)** – Live title, author, and category search queried directly from Supabase Postgres across all 16 curated editions, paired with eight browsable subject shelves.
+2. **Compare (`public.books`)** – Side-by-side HTML comparison tables across pages plus a live Two-Book Comparator (`#compare-books`) comparing price, binding format, page count, stock, and reader rating.
+3. **Purchase (`public.cart_items`, `public.coupons`, `public.orders`, `public.order_items`)** – Persistent per-browser shopping cart secured with Row Level Security (`x-session-id`), live coupon verification (`SHELF150` and `WELCOME100`), validated checkout, and automatic order saving (`BK-YYYY-XXXXXX`).
+4. **Review (`public.reviews`)** – Live reader reviews loaded per book and globally, with validated *Write a Book Review* forms that save directly to Supabase Postgres.
+5. **Newsletter & Contact (`public.newsletter_subscribers`, `public.contact_messages`)** – Insert-only RLS-protected tables that store reader subscriptions and bookshop enquiries.
 
 ---
 
@@ -19,17 +20,17 @@ An online bookstore frontend web application built with **HTML**, **CSS**, and *
 
 | File | Page | Purpose |
 | :--- | :--- | :--- |
-| `index.html` | **Home** | Hero showcase, search form, 4-pillar overview, 8 categories, 8 featured books, best sellers, Compare Books section, Reader Reviews & Write a Review section, promotional banner, bookstore intro, and newsletter demo. |
-| `books.html` | **Browse Books** | Full 16-book catalogue organized by 8 category shelves, search form, category jump pills, and a Technology & Business comparison table. |
-| `book-details.html` | **Book Details** | Two-column featured book showcase with publication specification table, quantity selector, Reader Reviews & Review This Edition form, and a similar-editions comparison table. |
-| `cart.html` | **Shopping Cart** | Sample 3-book cart table with quantity inputs, subtotal/delivery/discount summary, coupon code demonstration, and checkout link. |
-| `checkout.html` | **Checkout** | Validated customer & delivery address form, delivery speed options, demonstration-only payment selector, and order summary. |
+| `index.html` | **Home** | Hero showcase, live search, 4-pillar overview, 8 categories, 8 featured books, best sellers, Compare Books section, live Reader Reviews & Write a Review form, promotional banner, bookstore intro, and live newsletter sign-up. |
+| `books.html` | **Browse Books** | Full 16-book catalogue organized across 8 category shelves, live search, category jump pills, and a Technology & Business comparison table. |
+| `book-details.html` | **Book Details** | Dynamic book details page (`?slug=...`) loading any of the 16 editions from Supabase, publication specs table, quantity selector, live book reviews, and similar-editions comparison table. |
+| `cart.html` | **Shopping Cart** | Persistent Supabase shopping cart with quantity updates, item removal, live coupon validation (`SHELF150`, `WELCOME100`), and order summary. |
+| `checkout.html` | **Checkout** | Validated customer & delivery form, delivery speed options, payment selection (Cash on Delivery / Doorstep QR / Counter Pickup), and live order creation. |
 | `about.html` | **About Us** | Bookstore story, mission pillars, highlights, and reading-shelf overview. |
-| `contact.html` | **Contact Us** | Reading room contact details, opening hours table, and a validated contact form demonstrating CSS form states (`:focus`, `:required`, `:valid`, `:invalid`, `:disabled`). |
+| `contact.html` | **Contact Us** | Reading room contact details, opening hours table, and a live Supabase-backed contact form with CSS validation states. |
 
 ---
 
-## Folder Structure & Team Collaboration
+## Project Structure
 
 ```text
 Once-Upon-A-Shelf/
@@ -40,30 +41,20 @@ Once-Upon-A-Shelf/
 ├── checkout.html
 ├── about.html
 ├── contact.html
-├── images/
-│   ├── logo.png
-│   ├── hero.jpg
-│   ├── promo.jpg
-│   ├── about-books.jpg
-│   ├── about-science.jpg
-│   ├── about-technology.jpg
-│   └── book-01.jpg ... book-16.jpg
-├── css/              <-- To be added by CSS teammate (linked as css/style.css)
+├── README.md
+├── css/
 │   └── style.css
-└── js/               <-- To be added by JS teammate (linked as js/script.js)
-    └── script.js
+├── js/
+│   └── script.js
+└── images/
+    ├── logo.png
+    ├── hero.jpg
+    ├── promo.jpg
+    ├── about-books.jpg
+    ├── about-science.jpg
+    ├── about-technology.jpg
+    └── book-01.jpg ... book-16.jpg
 ```
-
-> **Note for Teammates:** Every HTML page links to `css/style.css` and `js/script.js` using relative paths. Once your `css/` and `js/` folders are added to the repository root, all styling and interactive demonstrations will connect automatically.
-
----
-
-## Technology Constraints
-
-This project strictly uses foundational frontend web technologies:
-- **HTML:** Semantic HTML structure, lists, tables, forms, and native validation attributes (`required`, `type="email"`, `type="tel"`, `pattern`, `min`, `max`, `minlength`, `disabled`).
-- **CSS:** Vanilla CSS only (Flexbox, CSS Grid, CSS variables, pseudo-classes, pseudo-elements, transitions, `@keyframes` animations, media queries). No Bootstrap, Tailwind, or external CSS frameworks.
-- **JavaScript:** Introductory Vanilla JavaScript only (`const`, `let`, `alert()`, `prompt()`, `confirm()`, `document.getElementById()`, `innerHTML`, `value`, `if / else`, basic comparisons and arithmetic). No frameworks, external libraries, `localStorage`, or backend APIs.
 
 ---
 
@@ -73,10 +64,4 @@ This project strictly uses foundational frontend web technologies:
    ```bash
    git clone https://github.com/VyomVadodariya/Once-Upon-A-Shelf.git
    ```
-2. Open `index.html` directly in any modern web browser.
-
----
-
-## Disclaimer
-
-This is an **educational frontend demonstration**. No backend server, database, user authentication, or real payment processing is connected. Search results, cart updates, checkout confirmations, newsletter sign-ups, contact messages, and reader reviews are frontend demonstrations only.
+2. Open `index.html` directly in any modern web browser (no build step required).
