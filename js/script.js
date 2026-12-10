@@ -136,7 +136,8 @@ function findBookBySlug(slug) {
     }) || null;
 }
 
-/* Rewrite static book-details.html links on index.html & books.html to include ?slug=... */
+/* Rewrite static book-details.html links on index.html & books.html to include ?slug=...
+   and attach a "Look Inside (3D)" button on every book card */
 function enhanceBookDetailLinks() {
     if (booksCache.length === 0) return;
 
@@ -149,6 +150,23 @@ function enhanceBookDetailLinks() {
         card.querySelectorAll('a[href="book-details.html"]').forEach(function (a) {
             a.setAttribute("href", url);
         });
+
+        // Add a "Look Inside" 3D First-Page button on book cards
+        if (card.classList.contains("book-card") && !card.querySelector(".look-inside-btn")) {
+            const info = card.querySelector(".book-info");
+            const actions = card.querySelector(".book-actions");
+            if (info && actions) {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "btn btn-dark btn-small btn-block look-inside-btn";
+                btn.style.marginTop = "0.55rem";
+                btn.textContent = "Look Inside (3D First Page)";
+                btn.onclick = function () {
+                    openFirstPageModal(book.slug);
+                };
+                info.appendChild(btn);
+            }
+        }
     });
 }
 
@@ -971,7 +989,387 @@ function sendMessage() {
 }
 
 /* ---------------------------------------------------------------------
-   11. PAGE INITIALIZATION
+   11. 3D PAGE-FLIP "FIRST PAGE" PREVIEW & INSTANT BUYBACK ON DETAILS
+   --------------------------------------------------------------------- */
+function buildFlipbookMarkup(book, bookElId) {
+    const excerpt = book.first_page_excerpt || book.long_description || book.description;
+    return "<div class=\"flipbook-container\">" +
+        "<div class=\"flipbook-stage\">" +
+        "<div class=\"flipbook-book\" id=\"" + bookElId + "\" onclick=\"toggleFlipbook('" + bookElId + "')\">" +
+        "<div class=\"flipbook-page\">" +
+        "<span class=\"flipbook-chapter\">Chapter One &bull; First Page Preview</span>" +
+        "<h3 class=\"flipbook-page-title\">" + escapeHtml(book.title) + "</h3>" +
+        "<p class=\"flipbook-excerpt\">" + escapeHtml(excerpt) + "</p>" +
+        "<div class=\"flipbook-page-footer\">" +
+        "<span>" + escapeHtml(book.author) + "</span>" +
+        "<span>Page 1 of " + book.pages + "</span>" +
+        "</div></div>" +
+        "<div class=\"flipbook-cover-flap\">" +
+        "<div class=\"flipbook-front\">" +
+        "<img src=\"" + escapeHtml(book.cover_image) + "\" alt=\"" + escapeHtml(book.title) + " front cover\">" +
+        "<span class=\"flipbook-front-hint\">Click Cover to Flip Open &#8635;</span>" +
+        "</div>" +
+        "<div class=\"flipbook-back\">" +
+        "<span class=\"eyebrow\">BookShop Edition</span>" +
+        "<p>\"" + escapeHtml(book.title) + "\"<br>by " + escapeHtml(book.author) + "</p>" +
+        "</div></div></div></div>" +
+        "<div class=\"flipbook-controls\">" +
+        "<button type=\"button\" class=\"btn btn-dark btn-small\" onclick=\"toggleFlipbook('" + bookElId + "')\">Flip Open / Close Cover</button>" +
+        "</div></div>";
+}
+
+function toggleFlipbook(bookElId) {
+    const el = document.getElementById(bookElId);
+    if (el) {
+        el.classList.toggle("is-open");
+    }
+}
+
+function openFirstPageModal(slug) {
+    const book = findBookBySlug(slug) || booksCache[0];
+    if (!book) return;
+
+    let modal = document.getElementById("firstPageModal");
+    if (!modal) {
+        modal = document.createElement("div");
+        modal.id = "firstPageModal";
+        modal.className = "preview-modal";
+        modal.onclick = function (e) {
+            if (e.target === modal) closeFirstPageModal();
+        };
+        document.body.appendChild(modal);
+    }
+
+    const credit60 = Math.round((book.price * 0.5) / 5) * 5;
+    const netCost = book.price - credit60;
+
+    modal.innerHTML =
+        "<div class=\"preview-modal-card\">" +
+        "<button type=\"button\" class=\"preview-modal-close\" onclick=\"closeFirstPageModal()\" title=\"Close preview\">&times;</button>" +
+        buildFlipbookMarkup(book, "modalFlipBook") +
+        "<div>" +
+        "<span class=\"book-category\">" + escapeHtml(book.category) + " &bull; " + escapeHtml(book.format) + "</span>" +
+        "<h2 style=\"margin:0.35rem 0 0.25rem;\">" + escapeHtml(book.title) + "</h2>" +
+        "<p class=\"book-author\">by " + escapeHtml(book.author) + "</p>" +
+        "<p style=\"margin:0.75rem 0 1rem;font-size:0.92rem;\">" + escapeHtml(book.description) + "</p>" +
+        "<div class=\"buyback-card\" style=\"margin:1rem 0;\">" +
+        "<div><h3>Student Buyback Guarantee</h3>" +
+        "<p>Read &amp; return within 60 days for <span class=\"buyback-highlight\">&#8377;" + credit60 +
+        " store credit</span> (effective cost: <span class=\"buyback-highlight\">&#8377;" + netCost + "</span>).</p></div></div>" +
+        "<div class=\"book-actions\" style=\"margin-top:1rem;\">" +
+        "<button type=\"button\" class=\"btn btn-primary\" onclick=\"addToCart('" + book.title.replace(/'/g, "\\'") + "')\">Add to Cart (&#8377;" + book.price + ")</button>" +
+        "<a href=\"book-details.html?slug=" + encodeURIComponent(book.slug) + "\" class=\"btn btn-outline\">Full Details</a>" +
+        "</div></div></div>";
+
+    modal.classList.add("is-visible");
+    // Auto-flip open smoothly after 250ms so the user immediately sees the 3D page flip!
+    setTimeout(function () {
+        const fb = document.getElementById("modalFlipBook");
+        if (fb) fb.classList.add("is-open");
+    }, 250);
+}
+
+function closeFirstPageModal() {
+    const modal = document.getElementById("firstPageModal");
+    if (modal) modal.classList.remove("is-visible");
+}
+
+function enhanceBookDetailsExperience() {
+    if (!currentBook) return;
+    const coverAside = document.querySelector(".details-cover");
+    if (coverAside) {
+        coverAside.innerHTML = buildFlipbookMarkup(currentBook, "detailsFlipBook");
+    }
+
+    const perks = document.querySelector(".details-perks");
+    if (perks && !document.getElementById("detailsBuybackBanner")) {
+        const credit60 = Math.round((currentBook.price * 0.5) / 5) * 5;
+        const netCost = currentBook.price - credit60;
+        const card = document.createElement("div");
+        card.id = "detailsBuybackBanner";
+        card.className = "buyback-card";
+        card.innerHTML =
+            "<div><h3>Instant Student Buyback Estimate</h3>" +
+            "<p>Read &amp; return within 60 days for <span class=\"buyback-highlight\">&#8377;" + credit60 +
+            " store credit</span> &mdash; your effective cost to read is only <span class=\"buyback-highlight\">&#8377;" +
+            netCost + "</span>.</p></div>" +
+            "<a href=\"swap.html\" class=\"btn btn-primary btn-small\">Swap / Buyback Board &rarr;</a>";
+        perks.parentNode.insertBefore(card, perks);
+    }
+}
+
+/* ---------------------------------------------------------------------
+   12. STUDENT BOOK SWAP & INSTANT BUYBACK EXCHANGE (swap.html)
+   --------------------------------------------------------------------- */
+let swapsCache = [];
+let currentSwapFilter = "all";
+
+function initBuybackCalculator() {
+    const bookSel = document.getElementById("buybackBook");
+    if (!bookSel || booksCache.length === 0) return;
+
+    bookSel.innerHTML = booksCache.map(function (b) {
+        return "<option value=\"" + b.id + "\">" + escapeHtml(b.title) + " (₹" + b.price + ")</option>";
+    }).join("");
+
+    calculateBuyback();
+}
+
+function calculateBuyback() {
+    const bookSel = document.getElementById("buybackBook");
+    const condSel = document.getElementById("buybackCondition");
+    const winSel = document.getElementById("buybackWindow");
+    if (!bookSel || !condSel || !winSel || booksCache.length === 0) return;
+
+    const book = booksCache.find(function (b) {
+        return Number(b.id) === Number(bookSel.value);
+    }) || booksCache[0];
+
+    let rate = 0.50;
+    if (condSel.value === "Good") rate = 0.40;
+    if (condSel.value === "Highlighted Notes") rate = 0.30;
+
+    const windowMultiplier = winSel.value === "120" ? 0.80 : 1.0;
+    const credit = Math.max(50, Math.round((book.price * rate * windowMultiplier) / 5) * 5);
+    const netCost = Math.max(0, book.price - credit);
+
+    document.getElementById("bbOriginalPrice").textContent = "₹" + book.price;
+    document.getElementById("bbStoreCredit").textContent = "₹" + credit;
+    document.getElementById("bbNetCost").textContent = "₹" + netCost;
+}
+
+async function loadSwaps() {
+    const grid = document.getElementById("swapBoardGrid");
+    if (!grid) return;
+
+    try {
+        swapsCache = await sbFetch("book_swaps?select=*&order=created_at.desc");
+        renderSwaps();
+    } catch (err) {
+        grid.innerHTML = "<p>Could not load swap listings: " + escapeHtml(err.message) + "</p>";
+    }
+}
+
+function filterSwaps(statusFilter) {
+    currentSwapFilter = statusFilter;
+    document.querySelectorAll(".swap-filters .pill").forEach(function (p) {
+        p.classList.toggle("active", p.getAttribute("data-filter") === statusFilter);
+    });
+    renderSwaps();
+}
+
+function renderSwaps() {
+    const grid = document.getElementById("swapBoardGrid");
+    if (!grid) return;
+
+    const filtered = swapsCache.filter(function (s) {
+        if (currentSwapFilter === "all") return true;
+        return s.status === currentSwapFilter;
+    });
+
+    if (filtered.length === 0) {
+        grid.innerHTML = "<p>No student swap listings match this filter yet. Post your book on the right!</p>";
+        return;
+    }
+
+    grid.innerHTML = filtered.map(function (s) {
+        const isAvailable = s.status === "available";
+        return "<article class=\"swap-card\">" +
+            "<div class=\"swap-card-top\">" +
+            "<span class=\"condition-badge\">" + escapeHtml(s.condition) + "</span>" +
+            "<span class=\"swap-status " + (isAvailable ? "swap-status-available" : "swap-status-claimed") + "\">" +
+            (isAvailable ? "Available" : "Claimed") + "</span></div>" +
+            "<span class=\"book-category\">" + escapeHtml(s.category) + "</span>" +
+            "<h3>" + escapeHtml(s.book_title) + "</h3>" +
+            "<p class=\"book-author\">by " + escapeHtml(s.author) + "</p>" +
+            "<div class=\"swap-meta\">" +
+            "<p><span class=\"text-strong\">Looking for:</span> " + escapeHtml(s.looking_for) + "</p>" +
+            "<p><span class=\"text-strong\">Posted by:</span> " + escapeHtml(s.owner_name) + " (" + escapeHtml(s.campus_city) + ")</p>" +
+            "<p><span class=\"text-strong\">Contact:</span> " + escapeHtml(s.contact_handle) + "</p>" +
+            (!isAvailable && s.claimed_by ? "<p><span class=\"text-strong\">Claimed by:</span> " + escapeHtml(s.claimed_by) + "</p>" : "") +
+            "</div>" +
+            "<div class=\"swap-footer\">" +
+            "<span class=\"swap-credit\">Buyback Value: &#8377;" + s.estimated_credit + "</span>" +
+            (isAvailable
+                ? "<button type=\"button\" class=\"btn btn-primary btn-small\" onclick=\"claimSwap(" + s.id + ", '" + s.book_title.replace(/'/g, "\\'") + "')\">Claim Swap</button>"
+                : "<button type=\"button\" class=\"btn btn-outline btn-small\" disabled>Swapped</button>") +
+            "</div></article>";
+    }).join("");
+}
+
+function postSwapListing() {
+    (async function () {
+        const msgBox = document.getElementById("swapFormMessage");
+        try {
+            const title = document.getElementById("swapTitle").value.trim();
+            const author = document.getElementById("swapAuthor").value.trim();
+            const category = document.getElementById("swapCategory").value;
+            const condition = document.getElementById("swapCondition").value;
+            const lookingFor = document.getElementById("swapLookingFor").value.trim();
+            const ownerName = document.getElementById("swapOwnerName").value.trim();
+            const campusCity = document.getElementById("swapCampus").value.trim();
+            const contact = document.getElementById("swapContact").value.trim();
+
+            const matched = findBookByTitle(title);
+            const basePrice = matched ? matched.price : 480;
+            let rate = 0.50;
+            if (condition === "Good") rate = 0.40;
+            if (condition === "Highlighted Notes") rate = 0.30;
+            const credit = Math.max(80, Math.round((basePrice * rate) / 5) * 5);
+
+            await sbFetch("book_swaps", {
+                method: "POST",
+                headers: { Prefer: "return=representation" },
+                body: {
+                    session_id: getSessionId(),
+                    book_title: title,
+                    author: author,
+                    category: category,
+                    condition: condition,
+                    looking_for: lookingFor,
+                    owner_name: ownerName,
+                    campus_city: campusCity,
+                    contact_handle: contact,
+                    estimated_credit: credit,
+                    status: "available"
+                }
+            });
+
+            await loadSwaps();
+            msgBox.innerHTML =
+                "<h3>Swap Listing Live!</h3>" +
+                "<p><span class=\"text-strong\">" + escapeHtml(title) + "</span> (Est. Buyback Value: &#8377;" + credit +
+                ") is now live on the Student Swap Board in Supabase.</p>";
+            document.getElementById("swapPostForm").reset();
+        } catch (err) {
+            msgBox.innerHTML = "<h3>Could not post listing</h3><p>" + escapeHtml(err.message) + "</p>";
+        }
+    })();
+    return false;
+}
+
+async function claimSwap(swapId, bookTitle) {
+    const claimer = prompt("Enter your Name & Campus / Email to claim \"" + bookTitle + "\":");
+    if (!claimer || claimer.trim().length < 2) return;
+
+    try {
+        await sbFetch("book_swaps?id=eq." + swapId + "&status=eq.available", {
+            method: "PATCH",
+            headers: { Prefer: "return=representation" },
+            body: {
+                status: "claimed",
+                claimed_by: claimer.trim()
+            }
+        });
+        await loadSwaps();
+        alert("Swap claimed for \"" + bookTitle + "\"! Reach out to the student using their listed contact handle.");
+    } catch (err) {
+        alert("Could not claim swap: " + err.message);
+    }
+}
+
+/* ---------------------------------------------------------------------
+   13. SHARED COMMUNITY QUOTE WALL (swap.html & index.html)
+   --------------------------------------------------------------------- */
+function getLikedQuoteIds() {
+    try { return JSON.parse(localStorage.getItem("bookshop_liked_quotes") || "[]"); } catch (e) { return []; }
+}
+
+async function loadQuoteWall() {
+    const fullGrid = document.getElementById("quoteWallGrid");
+    const homeGrid = document.getElementById("homeQuoteGrid");
+    const quoteBookSel = document.getElementById("quoteBook");
+
+    if (quoteBookSel && booksCache.length > 0) {
+        quoteBookSel.innerHTML = booksCache.map(function (b) {
+            return "<option value=\"" + b.id + "\">" + escapeHtml(b.title) + "</option>";
+        }).join("");
+    }
+
+    if (!fullGrid && !homeGrid) return;
+
+    try {
+        const quotes = await sbFetch("book_quotes?select=*,books(title,slug,author,cover_image)&order=likes_count.desc,created_at.desc&limit=16");
+        const likedIds = getLikedQuoteIds();
+
+        function renderQuoteCards(list) {
+            return list.map(function (q) {
+                const b = q.books || {};
+                const isLiked = likedIds.indexOf(q.id) !== -1;
+                return "<article class=\"quote-card\">" +
+                    "<span class=\"quote-mark\">&ldquo;</span>" +
+                    "<p class=\"quote-body\">" + escapeHtml(q.quote_text) + "</p>" +
+                    "<div class=\"quote-book-row\">" +
+                    (b.cover_image ? "<img src=\"" + escapeHtml(b.cover_image) + "\" alt=\"" + escapeHtml(b.title) + " cover\">" : "") +
+                    "<div class=\"quote-book-info\">" +
+                    "<a href=\"book-details.html?slug=" + encodeURIComponent(b.slug || "") + "\">" + escapeHtml(b.title || "Book") + "</a>" +
+                    "<span>" + (q.page_number ? "p. " + q.page_number + " &bull; " : "") + "Shared by " + escapeHtml(q.shared_by) + "</span>" +
+                    "</div>" +
+                    "<button type=\"button\" class=\"quote-like-btn" + (isLiked ? " liked" : "") + "\" onclick=\"likeQuote(" + q.id + ", " + q.likes_count + ")\">&#9829; " + q.likes_count + "</button>" +
+                    "</div></article>";
+            }).join("");
+        }
+
+        if (fullGrid) fullGrid.innerHTML = renderQuoteCards(quotes);
+        if (homeGrid) homeGrid.innerHTML = renderQuoteCards(quotes.slice(0, 4));
+    } catch (err) {
+        console.error("Failed to load quotes:", err);
+    }
+}
+
+function submitQuote() {
+    (async function () {
+        const msgBox = document.getElementById("quoteFormMessage");
+        try {
+            const bookId = Number(document.getElementById("quoteBook").value);
+            const quoteText = document.getElementById("quoteText").value.trim();
+            const pageRaw = document.getElementById("quotePage").value.trim();
+            const sharedBy = document.getElementById("quoteSharedBy").value.trim();
+
+            await sbFetch("book_quotes", {
+                method: "POST",
+                headers: { Prefer: "return=representation" },
+                body: {
+                    book_id: bookId,
+                    quote_text: quoteText,
+                    page_number: pageRaw ? Number(pageRaw) : null,
+                    shared_by: sharedBy,
+                    likes_count: 0
+                }
+            });
+
+            await loadQuoteWall();
+            msgBox.innerHTML =
+                "<h3>Quote Added to the Wall!</h3>" +
+                "<p>Thank you, <span class=\"text-strong\">" + escapeHtml(sharedBy) +
+                "</span>. Your favourite line is now live in Supabase.</p>";
+            document.getElementById("quoteSubmitForm").reset();
+        } catch (err) {
+            msgBox.innerHTML = "<h3>Could not share quote</h3><p>" + escapeHtml(err.message) + "</p>";
+        }
+    })();
+    return false;
+}
+
+async function likeQuote(quoteId, currentLikes) {
+    const liked = getLikedQuoteIds();
+    if (liked.indexOf(quoteId) !== -1) return;
+
+    try {
+        await sbFetch("book_quotes?id=eq." + quoteId, {
+            method: "PATCH",
+            body: { likes_count: Number(currentLikes) + 1 }
+        });
+        liked.push(quoteId);
+        localStorage.setItem("bookshop_liked_quotes", JSON.stringify(liked));
+        await loadQuoteWall();
+    } catch (err) {
+        console.error("Like failed:", err);
+    }
+}
+
+/* ---------------------------------------------------------------------
+   14. PAGE INITIALIZATION
    --------------------------------------------------------------------- */
 document.addEventListener("DOMContentLoaded", async function () {
     try {
@@ -980,8 +1378,12 @@ document.addEventListener("DOMContentLoaded", async function () {
         populateCompareDropdowns();
         await loadHomeReviews();
         await initBookDetailsPage();
+        enhanceBookDetailsExperience();
         await renderCartPage();
         await renderCheckoutPage();
+        initBuybackCalculator();
+        await loadSwaps();
+        await loadQuoteWall();
     } catch (err) {
         console.error("Supabase initialization error:", err);
     }

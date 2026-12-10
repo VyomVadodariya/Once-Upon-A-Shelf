@@ -3274,3 +3274,538 @@ select.form-control {
         width: 100%;
     }
 }
+
+
+/* =====================================================================
+   25. INTERACTIVE 3D PAGE-FLIP PREVIEW, BUYBACK, BOOK SWAP & QUOTE WALL
+   ===================================================================== */
+
+/* ---------- 3D Interactive Book Cover -> First Page Flip ---------- */
+.flipbook-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.1rem;
+    width: 100%;
+}
+
+.flipbook-stage {
+    perspective: 1600px;
+    width: min(100%, 340px);
+    height: 495px;
+    position: relative;
+}
+
+.flipbook-book {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    cursor: pointer;
+}
+
+/* Inner parchment page revealed when the cover swings open */
+.flipbook-page {
+    position: absolute;
+    inset: 0;
+    padding: 1.8rem 1.65rem 1.5rem 2rem;
+    background: linear-gradient(90deg, #dfd2bc 0%, #f8f2e4 8%, #fdfaf3 24%, #faf4e6 100%);
+    border: 1px solid #d9cbb3;
+    border-radius: 4px 10px 10px 4px;
+    box-shadow: inset 12px 0 22px rgba(30, 42, 58, 0.14), 10px 16px 34px rgba(30, 42, 58, 0.24);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.flipbook-chapter {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.35rem;
+}
+
+.flipbook-page-title {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    color: var(--navy);
+    padding-bottom: 0.65rem;
+    margin-bottom: 0.9rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.flipbook-excerpt {
+    font-family: var(--font-heading);
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: #2f2923;
+    flex: 1;
+}
+
+.flipbook-excerpt::first-letter {
+    float: left;
+    font-size: 2.9rem;
+    line-height: 0.85;
+    padding-right: 0.45rem;
+    padding-top: 0.2rem;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.flipbook-page-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+    padding-top: 0.65rem;
+    border-top: 1px dashed var(--border);
+    font-size: 0.76rem;
+    color: var(--muted);
+}
+
+/* Front cover flap that rotates open in 3D */
+.flipbook-cover-flap {
+    position: absolute;
+    inset: 0;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+    border-radius: 4px 10px 10px 4px;
+    box-shadow: 12px 18px 40px rgba(30, 42, 58, 0.35);
+    z-index: 2;
+}
+
+.flipbook-front,
+.flipbook-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 4px 10px 10px 4px;
+    overflow: hidden;
+}
+
+.flipbook-front img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.flipbook-front-hint {
+    position: absolute;
+    left: 50%;
+    bottom: 1rem;
+    transform: translateX(-50%);
+    padding: 0.42rem 0.95rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--cream);
+    background-color: rgba(21, 30, 42, 0.88);
+    border: 1px solid var(--gold);
+    border-radius: 50px;
+    box-shadow: var(--shadow-md);
+}
+
+.flipbook-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(135deg, #efe5d2 0%, #e4d4b7 100%);
+    border: 1px solid #d5c3a3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.flipbook-back p {
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--brown);
+}
+
+.flipbook-book.is-open .flipbook-cover-flap {
+    transform: rotateY(-158deg);
+    box-shadow: -8px 14px 28px rgba(30, 42, 58, 0.25);
+}
+
+.flipbook-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem;
+}
+
+/* Quick 3D First-Page Preview Modal (available from Home & Catalogue) */
+.preview-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background-color: rgba(21, 30, 42, 0.78);
+    padding: 1.5rem;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+}
+
+.preview-modal.is-visible {
+    display: flex;
+    animation: fadeIn 0.25s ease both;
+}
+
+.preview-modal-card {
+    position: relative;
+    width: min(100%, 760px);
+    padding: clamp(1.5rem, 4vw, 2.25rem);
+    background-color: var(--cream);
+    border: 1px solid var(--gold-light);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    gap: 2rem;
+    align-items: center;
+}
+
+.preview-modal-card .flipbook-stage {
+    width: 300px;
+    height: 440px;
+}
+
+.preview-modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background-color: var(--card);
+    color: var(--navy);
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.preview-modal-close:hover {
+    background-color: var(--navy);
+    color: var(--gold-light);
+}
+
+/* ---------- Instant Student Buyback Estimate Card ---------- */
+.buyback-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 1.5rem 0;
+    padding: 1.2rem 1.4rem;
+    background: linear-gradient(120deg, var(--navy-dark) 0%, var(--navy-light) 100%);
+    border-left: 5px solid var(--gold);
+    border-radius: var(--radius);
+    color: var(--cream);
+    box-shadow: var(--shadow-md);
+}
+
+.buyback-card h3 {
+    font-size: 1.08rem;
+    color: var(--gold-light);
+    margin-bottom: 0.25rem;
+}
+
+.buyback-card p {
+    font-size: 0.88rem;
+    color: var(--beige);
+}
+
+.buyback-highlight {
+    font-weight: 700;
+    color: #ffffff;
+}
+
+/* ---------- Student Book Swap & Buyback Board (swap.html) ---------- */
+.buyback-calc-box {
+    padding: clamp(1.5rem, 4vw, 2.25rem);
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    margin-bottom: 2.5rem;
+}
+
+.buyback-calc-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1.25rem;
+}
+
+.buyback-result-banner {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding: 1.25rem;
+    background: linear-gradient(120deg, var(--navy-dark), var(--navy-light));
+    border-radius: var(--radius);
+    text-align: center;
+}
+
+.buyback-metric-label {
+    display: block;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--beige);
+    margin-bottom: 0.25rem;
+}
+
+.buyback-metric-value {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--gold-light);
+}
+
+.swap-layout {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    align-items: start;
+    gap: 2rem;
+}
+
+.swap-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-bottom: 1.25rem;
+}
+
+.swap-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+}
+
+.swap-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.35rem;
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.swap-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.swap-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+}
+
+.condition-badge {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    font-size: 0.74rem;
+    font-weight: 700;
+    border-radius: 50px;
+    background-color: var(--cream-dark);
+    color: var(--navy);
+}
+
+.swap-status {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.2rem 0.65rem;
+    border-radius: 50px;
+}
+
+.swap-status-available {
+    background-color: rgba(63, 125, 88, 0.14);
+    color: var(--success);
+}
+
+.swap-status-claimed {
+    background-color: #ece6dc;
+    color: var(--muted);
+}
+
+.swap-card h3 {
+    font-size: 1.12rem;
+    margin-bottom: 0.15rem;
+}
+
+.swap-meta {
+    margin: 0.75rem 0 1rem;
+    padding: 0.75rem;
+    background-color: var(--cream);
+    border-radius: var(--radius-sm);
+    font-size: 0.84rem;
+    flex: 1;
+}
+
+.swap-meta p {
+    margin-bottom: 0.3rem;
+    color: var(--text);
+}
+
+.swap-meta p:last-child {
+    margin-bottom: 0;
+}
+
+.swap-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.swap-credit {
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+/* ---------- Community Quote Wall ---------- */
+.quote-wall-layout {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    align-items: start;
+    gap: 2rem;
+}
+
+.quote-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+}
+
+.quote-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 1.6rem 1.45rem 1.3rem;
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--gold);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.quote-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.quote-mark {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    line-height: 0.7;
+    color: var(--gold-light);
+    margin-bottom: 0.5rem;
+}
+
+.quote-body {
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--navy);
+    flex: 1;
+    margin-bottom: 1.1rem;
+}
+
+.quote-book-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border);
+}
+
+.quote-book-row img {
+    width: 38px;
+    height: 57px;
+    object-fit: cover;
+    border-radius: 2px 4px 4px 2px;
+    flex-shrink: 0;
+}
+
+.quote-book-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.quote-book-info a {
+    display: block;
+    font-weight: 700;
+    font-size: 0.88rem;
+}
+
+.quote-book-info span {
+    font-size: 0.76rem;
+    color: var(--muted);
+}
+
+.quote-like-btn {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--navy);
+    background-color: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+    white-space: nowrap;
+}
+
+.quote-like-btn:hover,
+.quote-like-btn.liked {
+    background-color: var(--navy);
+    border-color: var(--navy);
+    color: var(--gold-light);
+}
+
+@media (max-width: 960px) {
+    .swap-layout,
+    .quote-wall-layout,
+    .buyback-calc-grid,
+    .preview-modal-card {
+        grid-template-columns: 1fr;
+    }
+
+    .preview-modal-card .flipbook-stage {
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 680px) {
+    .swap-grid,
+    .quote-grid,
+    .buyback-result-banner {
+        grid-template-columns: 1fr;
+    }
+
+    .flipbook-stage {
+        height: 450px;
+    }
+}

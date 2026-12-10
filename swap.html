@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Book Swap, Buyback &amp; Quote Wall – BookShop</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="top-bar">
+        <p>
+            Free standard delivery on orders of ₹999+ | Use code
+            <span class="top-bar-demo">SHELF150</span> or <span class="top-bar-demo">WELCOME100</span> |
+            <span class="top-bar-demo">Powered by Supabase</span>
+        </p>
+    </div>
+
+    <!-- Header and Navigation -->
+    <header class="site-header" id="siteHeader">
+        <div class="container nav-container">
+            <a href="index.html" class="brand">
+                <img src="images/logo.png" alt="BookShop emblem" class="brand-logo">
+                <span class="brand-text">Book<span class="brand-accent">Shop</span></span>
+            </a>
+
+            <input type="checkbox" id="navToggle" class="nav-toggle">
+            <label for="navToggle" class="nav-toggle-label" title="Toggle navigation menu">
+                <span class="hamburger"></span>
+            </label>
+
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="books.html" class="nav-link">Browse Books</a></li>
+                    <li><a href="index.html#categories" class="nav-link">Categories</a></li>
+                    <li><a href="index.html#compare-books" class="nav-link">Compare</a></li>
+                    <li><a href="index.html#reader-reviews" class="nav-link">Reviews</a></li>
+                    <li><a href="swap.html" class="nav-link active">Swap &amp; Quotes</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li>
+                        <a href="cart.html" class="nav-link nav-cart">
+                            <span>Cart</span>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Page Banner -->
+        <section class="page-hero">
+            <div class="container">
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a>
+                    <span>/</span>
+                    <span>Student Swap &amp; Quote Wall</span>
+                </div>
+                <h1>Student Book Swap &amp; Quote Wall</h1>
+                <p>
+                    Make great books affordable: calculate instant buyback store credit, trade finished
+                    books peer-to-peer, and share your favourite lines with fellow readers.
+                </p>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             1. INSTANT STUDENT BUYBACK CALCULATOR
+             ========================================================= -->
+        <section class="section" id="buyback-estimator">
+            <div class="container">
+                <div class="buyback-calc-box">
+                    <span class="eyebrow">Read More, Spend Half</span>
+                    <h2>Instant Student Buyback Estimator</h2>
+                    <p>
+                        Pick any book from our live Supabase catalogue to see how much store credit you get
+                        when you return it after reading—plus your real net cost to read.
+                    </p>
+
+                    <div class="buyback-calc-grid">
+                        <div class="form-group">
+                            <label for="buybackBook">Select Book</label>
+                            <select id="buybackBook" class="form-control" onchange="calculateBuyback()"></select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="buybackCondition">Return Condition</label>
+                            <select id="buybackCondition" class="form-control" onchange="calculateBuyback()">
+                                <option value="Like New" selected>Like New (50% Credit)</option>
+                                <option value="Good">Good – Light Creases (40% Credit)</option>
+                                <option value="Highlighted Notes">Highlighted Notes (30% Credit)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="buybackWindow">Return Window</label>
+                            <select id="buybackWindow" class="form-control" onchange="calculateBuyback()">
+                                <option value="60" selected>Within 60 Days (Full Rate)</option>
+                                <option value="120">Within 120 Days (80% Rate)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="buyback-result-banner">
+                        <div>
+                            <span class="buyback-metric-label">Book Price</span>
+                            <span class="buyback-metric-value" id="bbOriginalPrice">₹499</span>
+                        </div>
+                        <div>
+                            <span class="buyback-metric-label">Instant Store Credit</span>
+                            <span class="buyback-metric-value" id="bbStoreCredit">₹250</span>
+                        </div>
+                        <div>
+                            <span class="buyback-metric-label">Your Net Cost to Read</span>
+                            <span class="buyback-metric-value" id="bbNetCost">₹249</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- =====================================================
+                     2. LIVE STUDENT BOOK SWAP BOARD
+                     ===================================================== -->
+                <div class="section-header" id="swap-board">
+                    <span class="eyebrow">Peer-to-Peer Campus Exchange</span>
+                    <h2>Community Student Book Swap Board</h2>
+                    <p>
+                        Finished a book? List it below to trade directly with another student, or claim an
+                        available book right now—backed live by Supabase Postgres.
+                    </p>
+                </div>
+
+                <div class="swap-layout">
+                    <!-- Left: Live Swap Listings -->
+                    <div>
+                        <div class="swap-filters">
+                            <button type="button" class="pill active" data-filter="all" onclick="filterSwaps('all')">All Listings</button>
+                            <button type="button" class="pill" data-filter="available" onclick="filterSwaps('available')">Available Now</button>
+                            <button type="button" class="pill" data-filter="claimed" onclick="filterSwaps('claimed')">Claimed</button>
+                        </div>
+
+                        <div id="swapBoardGrid" class="swap-grid">
+                            <p>Loading student swap listings from Supabase...</p>
+                        </div>
+                    </div>
+
+                    <!-- Right: Post a Book for Swap Form -->
+                    <aside class="review-form-card">
+                        <span class="eyebrow">Trade a Finished Book</span>
+                        <h3>Post a Book for Swap</h3>
+                        <p>Your listing goes live immediately on the board with an automatic buyback value estimate.</p>
+
+                        <form id="swapPostForm" class="review-form-stack" onsubmit="return postSwapListing();">
+                            <div class="form-group">
+                                <label for="swapTitle" class="label-required">Book Title</label>
+                                <input type="text" id="swapTitle" class="form-control" placeholder="e.g. The Quiet Universe" minlength="2" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="swapAuthor" class="label-required">Author</label>
+                                <input type="text" id="swapAuthor" class="form-control" placeholder="e.g. Dr. Aarav Menon" minlength="2" required>
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="swapCategory" class="label-required">Category</label>
+                                    <select id="swapCategory" class="form-control" required>
+                                        <option value="Fiction">Fiction</option>
+                                        <option value="Science">Science</option>
+                                        <option value="Technology">Technology</option>
+                                        <option value="Business">Business</option>
+                                        <option value="Self-Help">Self-Help</option>
+                                        <option value="Biography">Biography</option>
+                                        <option value="History">History</option>
+                                        <option value="Philosophy">Philosophy</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="swapCondition" class="label-required">Condition</label>
+                                    <select id="swapCondition" class="form-control" required>
+                                        <option value="Like New">Like New</option>
+                                        <option value="Good">Good</option>
+                                        <option value="Highlighted Notes">Highlighted Notes</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="swapLookingFor" class="label-required">Looking to Trade For</label>
+                                <input type="text" id="swapLookingFor" class="form-control" placeholder="e.g. Any Fiction or Philosophy book" minlength="3" required>
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="swapOwnerName" class="label-required">Your Name</label>
+                                    <input type="text" id="swapOwnerName" class="form-control" placeholder="e.g. Tanvi Joshi" minlength="2" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="swapCampus" class="label-required">Campus / City</label>
+                                    <input type="text" id="swapCampus" class="form-control" placeholder="e.g. VIT, Pune" minlength="2" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="swapContact" class="label-required">Student Email / Contact Handle</label>
+                                <input type="text" id="swapContact" class="form-control" placeholder="tanvi@college.edu" minlength="4" required>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block">Post Swap Listing</button>
+                        </form>
+
+                        <div id="swapFormMessage" class="form-message"></div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             3. SHARED COMMUNITY QUOTE WALL
+             ========================================================= -->
+        <section class="section section-alt" id="quote-wall">
+            <div class="container">
+                <div class="section-header">
+                    <span class="eyebrow">Lines Worth Remembering</span>
+                    <h2>Community Quote Wall</h2>
+                    <p>
+                        Discover the passages readers loved most across our shelves, upvote favourites,
+                        and add a quote from a book that stayed with you.
+                    </p>
+                </div>
+
+                <div class="quote-wall-layout">
+                    <!-- Left: Live Quotes Grid -->
+                    <div id="quoteWallGrid" class="quote-grid">
+                        <p>Loading community quotes from Supabase...</p>
+                    </div>
+
+                    <!-- Right: Share a Quote Form -->
+                    <aside class="review-form-card">
+                        <span class="eyebrow">Highlight &amp; Share</span>
+                        <h3>Add to the Quote Wall</h3>
+                        <p>Share a memorable sentence from any BookShop edition—saved live to Supabase.</p>
+
+                        <form id="quoteSubmitForm" class="review-form-stack" onsubmit="return submitQuote();">
+                            <div class="form-group">
+                                <label for="quoteBook" class="label-required">Book</label>
+                                <select id="quoteBook" class="form-control" required></select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="quoteText" class="label-required">Quote Passage</label>
+                                <textarea id="quoteText" class="form-control" placeholder="Paste or type your favourite line from the book..." minlength="12" required></textarea>
+                            </div>
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="quotePage">Page Number (optional)</label>
+                                    <input type="number" id="quotePage" class="form-control" placeholder="e.g. 42" min="1" max="999">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="quoteSharedBy" class="label-required">Shared By</label>
+                                    <input type="text" id="quoteSharedBy" class="form-control" placeholder="e.g. Kabir, Pune" minlength="2" required>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block">Pin Quote to Wall</button>
+                        </form>
+
+                        <div id="quoteFormMessage" class="form-message"></div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="brand">
+                    <img src="images/logo.png" alt="BookShop emblem" class="brand-logo">
+                    <span class="brand-text">Book<span class="brand-accent">Shop</span></span>
+                </a>
+                <p>
+                    An independent online bookstore powered by Supabase Postgres—built for searching,
+                    comparing, swapping, purchasing, and reviewing books.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="books.html">Browse Books</a></li>
+                    <li><a href="swap.html">Student Book Swap</a></li>
+                    <li><a href="swap.html#quote-wall">Community Quote Wall</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html#compare-books">Compare Books</a></li>
+                    <li><a href="index.html#reader-reviews">Reader Reviews</a></li>
+                    <li><a href="cart.html">Shopping Cart</a></li>
+                    <li><a href="checkout.html">Checkout</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contact Information</h4>
+                <ul>
+                    <li>24 Heritage Arcade, MG Road, Bengaluru 560001</li>
+                    <li>Phone: <a href="tel:+918041235678">+91 80 4123 5678</a></li>
+                    <li>Email: <a href="mailto:hello@bookshop-demo.example">hello@bookshop-demo.example</a></li>
+                    <li>Hours: Mon – Sat, 10:00 AM – 7:00 PM</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 BookShop. All rights reserved.</p>
+                <p>Powered by HTML, CSS, Vanilla JavaScript and Supabase Postgres.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
