@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookShop – Thoughtfully Curated Books for Curious Readers</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Top announcement and frontend demonstration banner -->
+    <div class="top-bar">
+        <p>
+            Free standard delivery on orders of ₹999+ | Use code
+            <span class="top-bar-demo">SHELF150</span> in the Cart Demo |
+            <span class="top-bar-demo">Frontend Educational Demonstration</span>
+        </p>
+    </div>
+
+    <!-- =================================================================
+         1. HEADER AND NAVIGATION
+         ================================================================= -->
+    <header class="site-header" id="siteHeader">
+        <div class="container nav-container">
+            <a href="index.html" class="brand">
+                <img src="images/logo.png" alt="BookShop emblem" class="brand-logo">
+                <span class="brand-text">Book<span class="brand-accent">Shop</span></span>
+            </a>
+
+            <!-- Pure CSS responsive mobile menu toggle -->
+            <input type="checkbox" id="navToggle" class="nav-toggle">
+            <label for="navToggle" class="nav-toggle-label" title="Toggle navigation menu">
+                <span class="hamburger"></span>
+            </label>
+
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link active">Home</a></li>
+                    <li><a href="books.html" class="nav-link">Browse Books</a></li>
+                    <li><a href="#categories" class="nav-link">Categories</a></li>
+                    <li><a href="#best-sellers" class="nav-link">Best Sellers</a></li>
+                    <li><a href="#compare-books" class="nav-link">Compare</a></li>
+                    <li><a href="#reader-reviews" class="nav-link">Reviews</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li>
+                        <a href="cart.html" class="nav-link nav-cart">
+                            <span>Cart</span>
+                            <span class="cart-count" id="cartCount">3</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- =============================================================
+             2. HERO SECTION
+             ============================================================= -->
+        <section class="hero" id="heroSection">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <span class="eyebrow">Independent Online Bookshop</span>
+                    <h1 class="hero-title">Stories Worth Keeping on <span>Your Shelf</span></h1>
+                    <p class="hero-text">
+                        Discover thoughtfully chosen fiction, popular science, technology, history and
+                        philosophy editions—selected for readers who value lasting ideas and fine bookmaking.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="books.html" class="btn btn-primary">Explore Books</a>
+                        <a href="#categories" class="btn btn-outline">Browse Categories</a>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div>
+                            <span class="hero-stat-number">16+</span>
+                            <span class="hero-stat-label">Sample Catalogue Titles</span>
+                        </div>
+                        <div>
+                            <span class="hero-stat-number">8</span>
+                            <span class="hero-stat-label">Reading Categories</span>
+                        </div>
+                        <div>
+                            <span class="hero-stat-number">₹399</span>
+                            <span class="hero-stat-label">Editions Starting From</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-image-wrap">
+                    <img src="images/hero.jpg" alt="Hardcover books stacked beside reading glasses and coffee" class="hero-image">
+                    <div class="hero-badge">
+                        <span class="hero-badge-title">Editor's Pick of the Month</span>
+                        <span class="hero-badge-text">The Lantern Keeper's Daughter</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================
+             3. SEARCH SECTION
+             ============================================================= -->
+        <section class="search-section">
+            <div class="container">
+                <div class="search-card">
+                    <h2>Find Your Next Book</h2>
+                    <p>Search by book title below, or jump straight to a reading shelf. (Frontend search demonstration)</p>
+
+                    <form class="search-form" action="books.html" method="get" onsubmit="return searchBooks();">
+                        <label for="searchInput">Search book title</label>
+                        <input
+                            type="search"
+                            id="searchInput"
+                            name="q"
+                            class="search-input"
+                            placeholder="Try 'The Quiet Universe', 'One Calm Hour', or 'Salt and Silence'..."
+                        >
+                        <button type="submit" class="btn btn-dark">Search Books</button>
+                    </form>
+
+                    <div id="searchResult" class="search-result"></div>
+
+                    <div class="popular-searches">
+                        <span>Popular shelves:</span>
+                        <a href="books.html#cat-fiction" class="tag-link">Fiction</a>
+                        <a href="books.html#cat-science" class="tag-link">Science</a>
+                        <a href="books.html#cat-technology" class="tag-link">Technology</a>
+                        <a href="books.html#cat-selfhelp" class="tag-link">Self-Help</a>
+                        <a href="books.html#cat-history" class="tag-link">History</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================
+             3B. FOUR PLATFORM PILLARS (SEARCH, COMPARE, PURCHASE, REVIEW)
+             ============================================================= -->
+        <section class="pillars-section">
+            <div class="container">
+                <div class="pillars-grid">
+                    <a href="#searchInput" class="pillar-card">
+                        <span class="pillar-icon">01</span>
+                        <div>
+                            <h3>Search Books</h3>
+                            <p>Explore 16 curated editions by title or across 8 reading categories.</p>
+                        </div>
+                    </a>
+
+                    <a href="#compare-books" class="pillar-card">
+                        <span class="pillar-icon">02</span>
+                        <div>
+                            <h3>Compare Editions</h3>
+                            <p>Compare prices, formats, page counts and ratings side by side.</p>
+                        </div>
+                    </a>
+
+                    <a href="cart.html" class="pillar-card">
+                        <span class="pillar-icon">03</span>
+                        <div>
+                            <h3>Purchase Demo</h3>
+                            <p>Test cart totals, coupon discounts and validated delivery checkout.</p>
+                        </div>
+                    </a>
+
+                    <a href="#reader-reviews" class="pillar-card">
+                        <span class="pillar-icon">04</span>
+                        <div>
+                            <h3>Review Books</h3>
+                            <p>Read reader impressions and submit your own demonstration book review.</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================
+             4. FEATURED CATEGORIES
+             ============================================================= -->
+        <section class="section" id="categories">
+            <div class="container">
+                <div class="section-header">
+                    <span class="eyebrow">Explore by Subject</span>
+                    <h2>Featured Categories</h2>
+                    <p>Browse eight carefully curated shelves spanning imaginative storytelling, scientific wonder and practical wisdom.</p>
+                </div>
+
+                <div class="category-grid">
+                    <a href="books.html#cat-fiction" class="category-card cat-fiction">
+                        <div class="category-covers">
+                            <img src="images/book-02.jpg" alt="Salt and Silence cover" class="cover-back">
+                            <img src="images/book-01.jpg" alt="The Lantern Keeper's Daughter cover" class="cover-front">
+                        </div>
+                        <div class="category-info">
+                            <h3>Fiction</h3>
+                            <span>Literary &amp; Contemporary</span>
+                            <span class="category-explore">Browse Shelf →</span>
+                        </div>
+                    </a>
+
+                    <a href="books.html#cat-science" class="category-card cat-science">
+                        <div class="category-covers">
+                            <img src="images/book-04.jpg" alt="Cells, Stars and Everything Between cover" class="cover-back">
+                            <img src="images/book-03.jpg" alt="The Quiet Universe cover" class="cover-front">
+                        </div>
+                        <div class="category-info">
+                            <h3>Science</h3>
+                            <span>Cosmos &amp; Living World</span>
+                            <span class="category-explore">Browse Shelf →</span>
+                        </div>
+                    </a>
+
+                    <a href="books.html#cat-technology" class="category-card cat-technology">
+                        <div class="category-covers">
+                            <img src="images/book-06.jpg" alt="The Human Algorithm cover" class="cover-back">
+                            <img src="images/book-05.jpg" alt="Code of Tomorrow cover" class="cover-front">
+                        </div>
+                        <div class="category-info">
+                            <h3>Technology</h3>
+                            <span>Software &amp; Digital Ethics</span>
+                            <span class="category-explore">Browse Shelf →</span>
+                        </div>
+                    </a>
+
+                    <a href="books.html#cat-business" class="category-card cat-business">
+                        <div class="category-covers">
+                            <img src="images/book-08.jpg" alt="The Patient Investor cover" class="cover-back">
+                            <img src="images/book-07.jpg" alt="Small Shop, Big Dreams cover" class="cover-front">
+                        </div>
+                        <div class="category-info">
+                            <h3>Business</h3>
+                            <span>Founders &amp; Investing</span>
+                            <span class="category-explore">Browse Shelf →</span>
+                        </div>
+                    </a>
+
+                    <a href="books.html#cat-selfhelp" class="category-card cat-selfhelp">
+                        <div class="category-covers">
+                            <img src="images/book-10.jpg" alt="Habits of Gentle Strength cover" class="cover-back">
+                            <img src="images/book-09.jpg" alt="One Calm Hour cover" class="cover-front">
+                        </div>
+                        <div class="category-info">
+                            <h3>Self-Help</h3>
+                            <span>Calm Habits &amp; Focus</span>
+                            <span class="category-explore">Browse Shelf →</span>
+                        </div>
+                    </a>
+
+                    <a href="books.html#cat-biography" class="category-card cat-biography">
+                        <div class="category-covers">
+                            <img src="images/book-12.jpg" alt="The Mapmaker's Journey cover" class="cover-back">
+                            <img src="images/book-11.jpg" alt="Ink and Iron cover" class="cover-front">
+                        </div>
+                        <div class="category-info">
+                            <h3>Biography</h3>
+                            <span>Remarkable Lives</span>
+                            <span class="category-explore">Browse Shelf →</span>
+                        </div>
+                    </a>
+
+                    <a href="books.html#cat-history" class="category-card cat-history">
+                        <div class="category-covers">
+                            <img src="images/book-14.jpg" alt="The Last Silk Caravan cover" class="cover-back">
+                            <img src="images/book-13.jpg" alt="Empires of the Monsoon cover" class="cover-front">
+                        </div>
+                        <div class="category-info">
+                            <h3>History</h3>
+                            <span>Trade Routes &amp; Civilisations</span>
+                            <span class="category-explore">Browse Shelf →</span>
+                        </div>
+                    </a>
+
+                    <a href="books.html#cat-philosophy" class="category-card cat-philosophy">
+                        <div class="category-covers">
+                            <img src="images/book-16.jpg" alt="Questions Under the Banyan Tree cover" class="cover-back">
+                            <img src="images/book-15.jpg" alt="The Examined Morning cover" class="cover-front">
+                        </div>
+                        <div class="category-info">
+                            <h3>Philosophy</h3>
+                            <span>Timeless Questions</span>
+                            <span class="category-explore">Browse Shelf →</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================
+             5. FEATURED BOOKS (8 BOOKS)
+             ============================================================= -->
+        <section class="section section-alt" id="featured-books">
+            <div class="container">
+                <div class="section-header-row">
+                    <div>
+                        <span class="eyebrow">Handpicked Editions</span>
+                        <h2>Featured Books</h2>
+                        <p>Eight standout titles chosen across every shelf in our bookshop.</p>
+                    </div>
+                    <a href="books.html" class="btn btn-outline">View All 16 Books →</a>
+                </div>
+
+                <div class="book-grid">
+                    <!-- Featured Book 1 -->
+                    <article class="book-card">
+                        <div class="book-cover">
+                            <span class="book-badge badge-gold">Featured</span>
+                            <img src="images/book-01.jpg" alt="The Lantern Keeper's Daughter book cover">
+                        </div>
+                        <div class="book-info">
+                            <span class="book-category">Fiction</span>
+                            <h3 class="book-title"><a href="book-details.html">The Lantern Keeper's Daughter</a></h3>
+                            <p class="book-author">by Meera Vashisht</p>
+                            <p class="book-desc">An atmospheric coastal novel of family secrets, lost letters and a lighthouse standing watch over stormy waters.</p>
+                            <div class="book-price-row">
+                                <span class="book-price">₹499</span>
+                                <span class="old-price">₹650</span>
+                            </div>
+                            <div class="book-actions">
+                                <a href="book-details.html" class="btn btn-outline btn-small">View Details</a>
+                                <button type="button" class="btn btn-primary btn-small" onclick="addToCart('The Lantern Keeper\'s Daughter')">Add to Cart</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Featured Book 2 -->
+                    <article class="book-card">
+                        <div class="book-cover">
+                            <span class="book-badge">Popular</span>
+                            <img src="images/book-03.jpg" alt="The Quiet Universe book cover">
+                        </div>
+                        <div class="book-info">
+                            <span class="book-category">Science</span>
+                            <h3 class="book-title"><a href="book-details.html">The Quiet Universe</a></h3>
+                            <p class="book-author">by Dr. Aarav Menon</p>
+                            <p class="book-desc">A lucid journey through dark skies, distant galaxies and the quiet physical laws shaping cosmic time.</p>
+                            <div class="book-price-row">
+                                <span class="book-price">₹599</span>
+                                <span class="old-price">₹750</span>
+                            </div>
+                            <div class="book-actions">
+                                <a href="book-details.html" class="btn btn-outline btn-small">View Details</a>
+                                <button type="button" class="btn btn-primary btn-small" onclick="addToCart('The Quiet Universe')">Add to Cart</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Featured Book 3 -->
+                    <article class="book-card">
+                        <div class="book-cover">
+                            <span class="book-badge">New</span>
+                            <img src="images/book-05.jpg" alt="Code of Tomorrow book cover">
+                        </div>
+                        <div class="book-info">
+                            <span class="book-category">Technology</span>
+                            <h3 class="book-title"><a href="book-details.html">Code of Tomorrow</a></h3>
+                            <p class="book-author">by Rohan Iyer</p>
+                            <p class="book-desc">Clear architectural principles for crafting dependable software in a rapidly shifting technological landscape.</p>
+                            <div class="book-price-row">
+                                <span class="book-price">₹649</span>
+                            </div>
+                            <div class="book-actions">
+                                <a href="book-details.html" class="btn btn-outline btn-small">View Details</a>
+                                <button type="button" class="btn btn-primary btn-small" onclick="addToCart('Code of Tomorrow')">Add to Cart</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Featured Book 4 -->
+                    <article class="book-card">
+                        <div class="book-cover">
+                            <img src="images/book-07.jpg" alt="Small Shop, Big Dreams book cover">
+                        </div>
+                        <div class="book-info">
+                            <span class="book-category">Business</span>
+                            <h3 class="book-title"><a href="book-details.html">Small Shop, Big Dreams</a></h3>
+                            <p class="book-author">by Kabir Malhotra</p>
+                            <p class="book-desc">How independent neighbourhood ventures grow sustainably while keeping craft, integrity and customer trust intact.</p>
+                            <div class="book-price-row">
+                                <span class="book-price">₹525</span>
+                            </div>
+                            <div class="book-actions">
+                                <a href="book-details.html" class="btn btn-outline btn-small">View Details</a>
+                                <button type="button" class="btn btn-primary btn-small" onclick="addToCart('Small Shop, Big Dreams')">Add to Cart</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Featured Book 5 -->
+                    <article class="book-card">
+                        <div class="book-cover">
+                            <span class="book-badge badge-gold">Reader Favourite</span>
+                            <img src="images/book-09.jpg" alt="One Calm Hour book cover">
+                        </div>
+                        <div class="book-info">
+                            <span class="book-category">Self-Help</span>
+                            <h3 class="book-title"><a href="book-details.html">One Calm Hour</a></h3>
+                            <p class="book-author">by Ananya Kapoor</p>
+                            <p class="book-desc">Practical rituals for reclaiming sixty unhurried minutes each morning for reflection, reading and deep rest.</p>
+                            <div class="book-price-row">
+                                <span class="book-price">₹399</span>
+                                <span class="old-price">₹499</span>
+                            </div>
+                            <div class="book-actions">
+                                <a href="book-details.html" class="btn btn-outline btn-small">View Details</a>
+                                <button type="button" class="btn btn-primary btn-small" onclick="addToCart('One Calm Hour')">Add to Cart</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Featured Book 6 -->
+                    <article class="book-card">
+                        <div class="book-cover">
+                            <img src="images/book-11.jpg" alt="Ink and Iron book cover">
+                        </div>
+                        <div class="book-info">
+                            <span class="book-category">Biography</span>
+                            <h3 class="book-title"><a href="book-details.html">Ink and Iron</a></h3>
+                            <p class="book-author">by Neha Joshi</p>
+                            <p class="book-desc">The inspiring portrait of pioneering printer and reformer Savitri Rao, who turned a tiny press into a movement.</p>
+                            <div class="book-price-row">
+                                <span class="book-price">₹549</span>
+                            </div>
+                            <div class="book-actions">
+                                <a href="book-details.html" class="btn btn-outline btn-small">View Details</a>
+                                <button type="button" class="btn btn-primary btn-small" onclick="addToCart('Ink and Iron')">Add to Cart</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Featured Book 7 -->
+                    <article class="book-card">
+                        <div class="book-cover">
+                            <span class="book-badge">Acclaimed</span>
+                            <img src="images/book-13.jpg" alt="Empires of the Monsoon book cover">
+                        </div>
+                        <div class="book-info">
+                            <span class="book-category">History</span>
+                            <h3 class="book-title"><a href="book-details.html">Empires of the Monsoon</a></h3>
+                            <p class="book-author">by Vikram Sethi</p>
+                            <p class="book-desc">A sweeping maritime history of sailors, spice ports and seasonal winds connecting Indian Ocean civilisations.</p>
+                            <div class="book-price-row">
+                                <span class="book-price">₹649</span>
+                                <span class="old-price">₹799</span>
+                            </div>
+                            <div class="book-actions">
+                                <a href="book-details.html" class="btn btn-outline btn-small">View Details</a>
+                                <button type="button" class="btn btn-primary btn-small" onclick="addToCart('Empires of the Monsoon')">Add to Cart</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Featured Book 8 -->
+                    <article class="book-card">
+                        <div class="book-cover">
+                            <img src="images/book-15.jpg" alt="The Examined Morning book cover">
+                        </div>
+                        <div class="book-info">
+                            <span class="book-category">Philosophy</span>
+                            <h3 class="book-title"><a href="book-details.html">The Examined Morning</a></h3>
+                            <p class="book-author">by Julian Ashford</p>
+                            <p class="book-desc">Short philosophical meditations linking classical ethics with quiet, thoughtful choices in modern daily life.</p>
+                            <div class="book-price-row">
+                                <span class="book-price">₹469</span>
+                            </div>
+                            <div class="book-actions">
+                                <a href="book-details.html" class="btn btn-outline btn-small">View Details</a>
+                                <button type="button" class="btn btn-primary btn-small" onclick="addToCart('The Examined Morning')">Add to Cart</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================
+             6. BEST SELLERS
+             ============================================================= -->
+        <section class="section" id="best-sellers">
+            <div class="container">
+                <div class="section-header">
+                    <span class="eyebrow">Most Read This Month</span>
+                    <h2>Best Sellers</h2>
+                    <p>The books our readers are recommending, gifting and discussing right now.</p>
+                </div>
+
+                <div class="bestseller-grid">
+                    <article class="bestseller-card">
+                        <span class="bestseller-rank">01</span>
+                        <img src="images/book-01.jpg" alt="The Lantern Keeper's Daughter cover">
+                        <div class="bestseller-info">
+                            <span class="book-category">Fiction</span>
+                            <h3><a href="book-details.html">The Lantern Keeper's Daughter</a></h3>
+                            <p class="book-author">Meera Vashisht</p>
+                            <span class="bestseller-meta">Hardcover Edition • 368 pages</span>
+                            <span class="book-price">₹499</span>
+                        </div>
+                    </article>
+
+                    <article class="bestseller-card">
+                        <span class="bestseller-rank">02</span>
+                        <img src="images/book-09.jpg" alt="One Calm Hour cover">
+                        <div class="bestseller-info">
+                            <span class="book-category">Self-Help</span>
+                            <h3><a href="book-details.html">One Calm Hour</a></h3>
+                            <p class="book-author">Ananya Kapoor</p>
+                            <span class="bestseller-meta">Paperback Edition • 224 pages</span>
+                            <span class="book-price">₹399</span>
+                        </div>
+                    </article>
+
+                    <article class="bestseller-card">
+                        <span class="bestseller-rank">03</span>
+                        <img src="images/book-03.jpg" alt="The Quiet Universe cover">
+                        <div class="bestseller-info">
+                            <span class="book-category">Science</span>
+                            <h3><a href="book-details.html">The Quiet Universe</a></h3>
+                            <p class="book-author">Dr. Aarav Menon</p>
+                            <span class="bestseller-meta">Illustrated Hardcover • 312 pages</span>
+                            <span class="book-price">₹599</span>
+                        </div>
+                    </article>
+
+                    <article class="bestseller-card">
+                        <span class="bestseller-rank">04</span>
+                        <img src="images/book-08.jpg" alt="The Patient Investor cover">
+                        <div class="bestseller-info">
+                            <span class="book-category">Business</span>
+                            <h3><a href="book-details.html">The Patient Investor</a></h3>
+                            <p class="book-author">Sarah Whitfield</p>
+                            <span class="bestseller-meta">Hardcover Edition • 296 pages</span>
+                            <span class="book-price">₹599</span>
+                        </div>
+                    </article>
+
+                    <article class="bestseller-card">
+                        <span class="bestseller-rank">05</span>
+                        <img src="images/book-13.jpg" alt="Empires of the Monsoon cover">
+                        <div class="bestseller-info">
+                            <span class="book-category">History</span>
+                            <h3><a href="book-details.html">Empires of the Monsoon</a></h3>
+                            <p class="book-author">Vikram Sethi</p>
+                            <span class="bestseller-meta">Hardcover Edition • 420 pages</span>
+                            <span class="book-price">₹649</span>
+                        </div>
+                    </article>
+
+                    <article class="bestseller-card">
+                        <span class="bestseller-rank">06</span>
+                        <img src="images/book-12.jpg" alt="The Mapmaker's Journey cover">
+                        <div class="bestseller-info">
+                            <span class="book-category">Biography</span>
+                            <h3><a href="book-details.html">The Mapmaker's Journey</a></h3>
+                            <p class="book-author">Thomas Reid</p>
+                            <span class="bestseller-meta">Paperback Edition • 340 pages</span>
+                            <span class="book-price">₹575</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================
+             6B. COMPARE BOOKS SECTION
+             ============================================================= -->
+        <section class="section section-alt" id="compare-books">
+            <div class="container">
+                <div class="section-header">
+                    <span class="eyebrow">Side-by-Side Evaluation</span>
+                    <h2>Compare Books Before You Choose</h2>
+                    <p>
+                        Compare editions across genre, binding format, page length, reader rating and price
+                        to find the right book for your reading list or gift box.
+                    </p>
+                </div>
+
+                <!-- Side-by-Side Comparison Matrix Table -->
+                <div class="compare-table-wrap">
+                    <table class="compare-table">
+                        <thead>
+                            <tr>
+                                <th>Comparison Feature</th>
+                                <th>
+                                    <div class="compare-book-head">
+                                        <img src="images/book-01.jpg" alt="The Lantern Keeper's Daughter cover">
+                                        <h3>The Lantern Keeper's Daughter</h3>
+                                        <span>Meera Vashisht</span>
+                                    </div>
+                                </th>
+                                <th>
+                                    <div class="compare-book-head">
+                                        <img src="images/book-03.jpg" alt="The Quiet Universe cover">
+                                        <h3>The Quiet Universe</h3>
+                                        <span>Dr. Aarav Menon</span>
+                                    </div>
+                                </th>
+                                <th>
+                                    <div class="compare-book-head">
+                                        <img src="images/book-09.jpg" alt="One Calm Hour cover">
+                                        <h3>One Calm Hour</h3>
+                                        <span>Ananya Kapoor</span>
+                                    </div>
+                                </th>
+                                <th>
+                                    <div class="compare-book-head">
+                                        <img src="images/book-13.jpg" alt="Empires of the Monsoon cover">
+                                        <h3>Empires of the Monsoon</h3>
+                                        <span>Vikram Sethi</span>
+                                    </div>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th>Category</th>
+                                <td>Fiction</td>
+                                <td>Science</td>
+                                <td>Self-Help</td>
+                                <td>History</td>
+                            </tr>
+                            <tr>
+                                <th>Edition &amp; Binding</th>
+                                <td>Clothbound Hardcover</td>
+                                <td>Illustrated Hardcover</td>
+                                <td>Trade Paperback</td>
+                                <td>Archival Hardcover</td>
+                            </tr>
+                            <tr>
+                                <th>Page Count</th>
+                                <td>368 pages</td>
+                                <td>312 pages</td>
+                                <td>224 pages</td>
+                                <td>420 pages</td>
+                            </tr>
+                            <tr>
+                                <th>Reader Rating</th>
+                                <td><span class="compare-stars">★★★★★</span> 4.9 / 5.0</td>
+                                <td><span class="compare-stars">★★★★★</span> 4.9 / 5.0</td>
+                                <td><span class="compare-stars">★★★★★</span> 4.8 / 5.0</td>
+                                <td><span class="compare-stars">★★★★★</span> 4.9 / 5.0</td>
+                            </tr>
+                            <tr>
+                                <th>Best Suited For</th>
+                                <td>Book clubs &amp; literary drama readers</td>
+                                <td>Curious astronomy &amp; physics learners</td>
+                                <td>Quick daily morning reflection</td>
+                                <td>Deep maritime &amp; Asian history lovers</td>
+                            </tr>
+                            <tr>
+                                <th>Reading Pace</th>
+                                <td>Immersive weekend read</td>
+                                <td>Visual chapter-by-chapter study</td>
+                                <td>Light 20-minute daily sessions</td>
+                                <td>In-depth historical narrative</td>
+                            </tr>
+                            <tr>
+                                <th>Highlight</th>
+                                <td><span class="compare-tag">Editor's #1 Pick</span></td>
+                                <td><span class="compare-tag">Full-Colour Plates</span></td>
+                                <td><span class="compare-tag">Best Value ₹399</span></td>
+                                <td><span class="compare-tag">Most Comprehensive</span></td>
+                            </tr>
+                            <tr>
+                                <th>Price</th>
+                                <td><span class="compare-price">₹499</span></td>
+                                <td><span class="compare-price">₹599</span></td>
+                                <td><span class="compare-price">₹399</span></td>
+                                <td><span class="compare-price">₹649</span></td>
+                            </tr>
+                            <tr>
+                                <th>Select Edition</th>
+                                <td>
+                                    <button type="button" class="btn btn-primary btn-small" onclick="addToCart('The Lantern Keeper\'s Daughter')">Add to Cart</button>
+                                </td>
+                                <td>
+                                    <button type="button" class="btn btn-primary btn-small" onclick="addToCart('The Quiet Universe')">Add to Cart</button>
+                                </td>
+                                <td>
+                                    <button type="button" class="btn btn-primary btn-small" onclick="addToCart('One Calm Hour')">Add to Cart</button>
+                                </td>
+                                <td>
+                                    <button type="button" class="btn btn-primary btn-small" onclick="addToCart('Empires of the Monsoon')">Add to Cart</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Interactive Two-Book Quick Comparator -->
+                <div class="comparator-box">
+                    <div class="comparator-header">
+                        <div>
+                            <span class="eyebrow">Interactive Comparison Tool</span>
+                            <h3>Compare Any Two Featured Editions</h3>
+                        </div>
+                        <span class="demo-tag">Frontend Demo</span>
+                    </div>
+
+                    <form class="comparator-controls" action="#compare-books" method="get" onsubmit="return compareSelectedBooks();">
+                        <div class="form-group">
+                            <label for="compareBook1">First Book</label>
+                            <select id="compareBook1" name="book1" class="form-control">
+                                <option value="book1" selected>The Lantern Keeper's Daughter (Fiction – ₹499)</option>
+                                <option value="book2">Salt and Silence (Fiction – ₹449)</option>
+                                <option value="book3">The Quiet Universe (Science – ₹599)</option>
+                                <option value="book5">Code of Tomorrow (Technology – ₹649)</option>
+                                <option value="book8">The Patient Investor (Business – ₹599)</option>
+                                <option value="book9">One Calm Hour (Self-Help – ₹399)</option>
+                                <option value="book13">Empires of the Monsoon (History – ₹649)</option>
+                                <option value="book15">The Examined Morning (Philosophy – ₹469)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="compareBook2">Second Book</label>
+                            <select id="compareBook2" name="book2" class="form-control">
+                                <option value="book1">The Lantern Keeper's Daughter (Fiction – ₹499)</option>
+                                <option value="book2">Salt and Silence (Fiction – ₹449)</option>
+                                <option value="book3" selected>The Quiet Universe (Science – ₹599)</option>
+                                <option value="book5">Code of Tomorrow (Technology – ₹649)</option>
+                                <option value="book8">The Patient Investor (Business – ₹599)</option>
+                                <option value="book9">One Calm Hour (Self-Help – ₹399)</option>
+                                <option value="book13">Empires of the Monsoon (History – ₹649)</option>
+                                <option value="book15">The Examined Morning (Philosophy – ₹469)</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-dark">Compare Books</button>
+                    </form>
+
+                    <div class="comparator-result-grid">
+                        <div class="comparator-col" id="compareResultLeft">
+                            <img src="images/book-01.jpg" alt="The Lantern Keeper's Daughter cover">
+                            <div class="comparator-details">
+                                <span class="book-category">Fiction</span>
+                                <h4>The Lantern Keeper's Daughter</h4>
+                                <p class="book-author">by Meera Vashisht</p>
+                                <ul class="comparator-meta-list">
+                                    <li><span>Price</span><span class="text-strong">₹499</span></li>
+                                    <li><span>Format</span><span>Clothbound Hardcover</span></li>
+                                    <li><span>Length</span><span>368 pages</span></li>
+                                    <li><span>Rating</span><span class="compare-stars">★ 4.9 / 5.0</span></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="comparator-col" id="compareResultRight">
+                            <img src="images/book-03.jpg" alt="The Quiet Universe cover">
+                            <div class="comparator-details">
+                                <span class="book-category">Science</span>
+                                <h4>The Quiet Universe</h4>
+                                <p class="book-author">by Dr. Aarav Menon</p>
+                                <ul class="comparator-meta-list">
+                                    <li><span>Price</span><span class="text-strong">₹599</span></li>
+                                    <li><span>Format</span><span>Illustrated Hardcover</span></li>
+                                    <li><span>Length</span><span>312 pages</span></li>
+                                    <li><span>Rating</span><span class="compare-stars">★ 4.9 / 5.0</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="comparator-verdict" id="compareVerdict">
+                        <p>
+                            <span class="demo-tag">Comparison Summary</span>
+                            <span class="text-strong">The Lantern Keeper's Daughter</span> is ₹100 more affordable than
+                            <span class="text-strong">The Quiet Universe</span>.
+                            <span class="text-strong">The Lantern Keeper's Daughter</span> offers 56 additional pages.
+                            Buying both together totals <span class="text-strong">₹1098</span>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================
+             6C. READER REVIEWS & WRITE A REVIEW SECTION
+             ============================================================= -->
+        <section class="section" id="reader-reviews">
+            <div class="container">
+                <div class="section-header">
+                    <span class="eyebrow">Community Voices</span>
+                    <h2>Reader Reviews &amp; Book Impressions</h2>
+                    <p>
+                        Read honest reflections from fellow book lovers across our shelves, or share your own
+                        review using the demonstration form.
+                    </p>
+                </div>
+
+                <div class="reviews-layout">
+                    <!-- Left Column: Reader Review Cards -->
+                    <div class="reviews-stack">
+                        <!-- Newly submitted demonstration reviews render here -->
+                        <div id="userReviewPreview" class="user-reviews-list"></div>
+
+                        <article class="reader-review-card">
+                            <div class="review-book-meta">
+                                <img src="images/book-01.jpg" alt="The Lantern Keeper's Daughter cover">
+                                <div>
+                                    <span class="book-category">Fiction</span>
+                                    <a href="book-details.html" class="review-book-title">The Lantern Keeper's Daughter</a>
+                                    <span class="review-stars">★★★★★ (5/5)</span>
+                                </div>
+                            </div>
+                            <h3>"Atmospheric storytelling that lingers long after the final chapter."</h3>
+                            <p>
+                                Meera Vashisht captures coastal monsoon nights and family history with extraordinary
+                                delicacy. The lighthouse logbook entries make the mystery feel deeply personal.
+                            </p>
+                            <div class="review-author-row">
+                                <span>— Siddharth Kulkarni, Pune</span>
+                                <span>Sample Reader Review</span>
+                            </div>
+                        </article>
+
+                        <article class="reader-review-card">
+                            <div class="review-book-meta">
+                                <img src="images/book-03.jpg" alt="The Quiet Universe cover">
+                                <div>
+                                    <span class="book-category">Science</span>
+                                    <a href="books.html#cat-science" class="review-book-title">The Quiet Universe</a>
+                                    <span class="review-stars">★★★★★ (5/5)</span>
+                                </div>
+                            </div>
+                            <h3>"Explains deep-space physics clearly without losing poetic wonder."</h3>
+                            <p>
+                                Even without an astronomy background, every chapter felt clear and inviting.
+                                Comparing it side by side with other science titles helped me pick this hardcover first.
+                            </p>
+                            <div class="review-author-row">
+                                <span>— Niharika Sen, Kolkata</span>
+                                <span>Sample Reader Review</span>
+                            </div>
+                        </article>
+
+                        <article class="reader-review-card">
+                            <div class="review-book-meta">
+                                <img src="images/book-09.jpg" alt="One Calm Hour cover">
+                                <div>
+                                    <span class="book-category">Self-Help</span>
+                                    <a href="books.html#cat-selfhelp" class="review-book-title">One Calm Hour</a>
+                                    <span class="review-stars">★★★★☆ (4/5)</span>
+                                </div>
+                            </div>
+                            <h3>"Practical, unpretentious advice for protecting quiet reading time."</h3>
+                            <p>
+                                Unlike rigid productivity manuals, Ananya Kapoor writes warmly for students and busy
+                                professionals. Short chapters make it easy to finish over a single weekend.
+                            </p>
+                            <div class="review-author-row">
+                                <span>— Raghavendra Pai, Mysuru</span>
+                                <span>Sample Reader Review</span>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Right Column: Write a Book Review Form -->
+                    <aside class="review-form-card">
+                        <span class="eyebrow">Share Your Thoughts</span>
+                        <h3>Write a Book Review</h3>
+                        <p>
+                            Submit a review below to preview it immediately in the Reader Reviews list.
+                            (Frontend demonstration – reviews are not stored in a database.)
+                        </p>
+
+                        <form id="homeReviewForm" class="review-form-stack" action="#reader-reviews" method="get" onsubmit="return submitHomeReview();">
+                            <div class="form-group">
+                                <label for="reviewBook" class="label-required">Select Book</label>
+                                <select id="reviewBook" name="book" class="form-control" required>
+                                    <option value="The Lantern Keeper's Daughter">The Lantern Keeper's Daughter</option>
+                                    <option value="Salt and Silence">Salt and Silence</option>
+                                    <option value="The Quiet Universe">The Quiet Universe</option>
+                                    <option value="Cells, Stars and Everything Between">Cells, Stars and Everything Between</option>
+                                    <option value="Code of Tomorrow">Code of Tomorrow</option>
+                                    <option value="Small Shop, Big Dreams">Small Shop, Big Dreams</option>
+                                    <option value="The Patient Investor">The Patient Investor</option>
+                                    <option value="One Calm Hour">One Calm Hour</option>
+                                    <option value="Empires of the Monsoon">Empires of the Monsoon</option>
+                                    <option value="The Examined Morning">The Examined Morning</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="reviewerName" class="label-required">Your Name</label>
+                                <input
+                                    type="text"
+                                    id="reviewerName"
+                                    name="reviewerName"
+                                    class="form-control"
+                                    placeholder="e.g. Aditi Sharma, Delhi"
+                                    minlength="2"
+                                    required
+                                >
+                                <span class="field-hint">Please enter your name (at least 2 characters).</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="reviewRating" class="label-required">Star Rating</label>
+                                <select id="reviewRating" name="rating" class="form-control" required>
+                                    <option value="5" selected>★★★★★ – 5 / 5 (Outstanding)</option>
+                                    <option value="4">★★★★☆ – 4 / 5 (Very Good)</option>
+                                    <option value="3">★★★☆☆ – 3 / 5 (Worth Reading)</option>
+                                    <option value="2">★★☆☆☆ – 2 / 5 (Mixed)</option>
+                                    <option value="1">★☆☆☆☆ – 1 / 5 (Not for Me)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="reviewTitle" class="label-required">Review Headline</label>
+                                <input
+                                    type="text"
+                                    id="reviewTitle"
+                                    name="reviewTitle"
+                                    class="form-control"
+                                    placeholder="Sum up your reading experience"
+                                    minlength="3"
+                                    required
+                                >
+                                <span class="field-hint">Please add a short headline (at least 3 characters).</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="reviewComment" class="label-required">Your Review</label>
+                                <textarea
+                                    id="reviewComment"
+                                    name="reviewComment"
+                                    class="form-control"
+                                    placeholder="What stood out about the writing, pacing or ideas?"
+                                    minlength="10"
+                                    required
+                                ></textarea>
+                                <span class="field-hint">Please write at least 10 characters for your review.</span>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block">Post Review (Demo)</button>
+                        </form>
+
+                        <div id="reviewFormMessage" class="form-message"></div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================
+             7. PROMOTIONAL BANNER
+             ============================================================= -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="promo-banner">
+                    <div class="promo-content">
+                        <span class="eyebrow">Seasonal Reading Offer</span>
+                        <h2>Build Your Autumn Shelf &amp; <span>Save ₹150</span></h2>
+                        <p>
+                            Enjoy complimentary gift-style wrapping inspiration and try our interactive
+                            cart discount demonstration with coupon code <span class="coupon-code">SHELF150</span>
+                            on sample orders of ₹999 or above.
+                        </p>
+                        <ul class="promo-offers">
+                            <li>Free Standard Delivery ₹999+</li>
+                            <li>Ribbon-Wrapped Gift Editions</li>
+                            <li>Bookmark Included in Every Box</li>
+                        </ul>
+                        <a href="cart.html" class="btn btn-primary">Try Coupon in Cart Demo →</a>
+                    </div>
+                    <div class="promo-image">
+                        <img src="images/promo.jpg" alt="Stack of hardcover books tied with a muted gold ribbon">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================
+             8. ABOUT THE BOOKSTORE
+             ============================================================= -->
+        <section class="section">
+            <div class="container split-grid">
+                <div class="split-image">
+                    <img src="images/about-books.jpg" alt="Open vintage book with a fountain pen and dried rose">
+                    <div class="experience-badge">
+                        <span>100%</span>
+                        <p>Reader-First Curation</p>
+                    </div>
+                </div>
+
+                <div class="split-content">
+                    <span class="eyebrow">About BookShop</span>
+                    <h2>A Quiet Corner of the Web Built for Book Lovers</h2>
+                    <p>
+                        BookShop was imagined as an unhurried alternative to noisy online marketplaces—a warm,
+                        focused space where every book on the shelf earns its place through clear writing,
+                        original thought and enduring appeal.
+                    </p>
+                    <p>
+                        Whether you are searching for a literary novel for a rainy afternoon or a clear introduction
+                        to cosmology and philosophy, our shelves are arranged to make browsing feel calm and rewarding.
+                    </p>
+                    <ul class="check-list">
+                        <li>Hand-selected titles across eight core subjects</li>
+                        <li>Clear book summaries, transparent pricing and edition details</li>
+                        <li>Clean, distraction-free reading and browsing experience</li>
+                    </ul>
+                    <a href="about.html" class="btn btn-dark">Read Our Story</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================
+             9. NEWSLETTER SECTION
+             ============================================================= -->
+        <section class="newsletter" id="newsletterSection">
+            <div class="container">
+                <div class="newsletter-box">
+                    <div>
+                        <span class="eyebrow">Monthly Reading Notes</span>
+                        <h2>Subscribe to Our Book Letter</h2>
+                        <p>Receive quiet monthly recommendations, new shelf arrivals and reading guides.</p>
+                    </div>
+
+                    <div>
+                        <form class="newsletter-form" action="#newsletterSection" method="get" onsubmit="return subscribeNewsletter();">
+                            <label for="newsletterEmail">Email address</label>
+                            <input
+                                type="email"
+                                id="newsletterEmail"
+                                name="email"
+                                placeholder="Enter your email address"
+                                required
+                            >
+                            <button type="submit" class="btn btn-dark">Subscribe</button>
+                        </form>
+                        <p class="newsletter-note">
+                            Frontend demonstration only – no email address is stored or subscribed to a real mailing list.
+                        </p>
+                        <div id="newsletterMessage" class="form-message"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =================================================================
+         10. FOOTER
+         ================================================================= -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="brand">
+                    <img src="images/logo.png" alt="BookShop emblem" class="brand-logo">
+                    <span class="brand-text">Book<span class="brand-accent">Shop</span></span>
+                </a>
+                <p>
+                    An independent online bookstore demonstration celebrating thoughtful books,
+                    classic typography and calm browsing across every screen.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="books.html">Browse Books</a></li>
+                    <li><a href="book-details.html">Featured Book Details</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#compare-books">Compare Books</a></li>
+                    <li><a href="#reader-reviews">Reader Reviews</a></li>
+                    <li><a href="books.html#cat-fiction">Fiction &amp; Science Shelves</a></li>
+                    <li><a href="cart.html">Shopping Cart Demo</a></li>
+                    <li><a href="checkout.html">Checkout Demo</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contact Information</h4>
+                <ul>
+                    <li>24 Heritage Arcade, MG Road, Bengaluru 560001</li>
+                    <li>Phone: <a href="tel:+918041235678">+91 80 4123 5678</a></li>
+                    <li>Email: <a href="mailto:hello@bookshop-demo.example">hello@bookshop-demo.example</a></li>
+                    <li>Hours: Mon – Sat, 10:00 AM – 7:00 PM</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 BookShop. All rights reserved.</p>
+                <p>Educational frontend project built with HTML, CSS and introductory Vanilla JavaScript.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

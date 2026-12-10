@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us – BookShop</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="top-bar">
+        <p>
+            Free standard delivery on orders of ₹999+ | Use code
+            <span class="top-bar-demo">SHELF150</span> in the Cart Demo |
+            <span class="top-bar-demo">Frontend Educational Demonstration</span>
+        </p>
+    </div>
+
+    <!-- Header and Navigation -->
+    <header class="site-header" id="siteHeader">
+        <div class="container nav-container">
+            <a href="index.html" class="brand">
+                <img src="images/logo.png" alt="BookShop emblem" class="brand-logo">
+                <span class="brand-text">Book<span class="brand-accent">Shop</span></span>
+            </a>
+
+            <input type="checkbox" id="navToggle" class="nav-toggle">
+            <label for="navToggle" class="nav-toggle-label" title="Toggle navigation menu">
+                <span class="hamburger"></span>
+            </label>
+
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="books.html" class="nav-link">Browse Books</a></li>
+                    <li><a href="index.html#categories" class="nav-link">Categories</a></li>
+                    <li><a href="index.html#best-sellers" class="nav-link">Best Sellers</a></li>
+                    <li><a href="index.html#compare-books" class="nav-link">Compare</a></li>
+                    <li><a href="index.html#reader-reviews" class="nav-link">Reviews</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li><a href="contact.html" class="nav-link active">Contact</a></li>
+                    <li>
+                        <a href="cart.html" class="nav-link nav-cart">
+                            <span>Cart</span>
+                            <span class="cart-count" id="cartCount">3</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Page Heading -->
+        <section class="page-hero">
+            <div class="container">
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a>
+                    <span>/</span>
+                    <span>Contact Us</span>
+                </div>
+                <h1>Get in Touch</h1>
+                <p>Have a question about an edition, a student reading list or a gift order? Write to our team.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container contact-layout">
+                <!-- Column 1: Contact Information -->
+                <aside>
+                    <div class="contact-info-list">
+                        <div class="contact-info-card">
+                            <div class="contact-icon">✉</div>
+                            <div>
+                                <h3>Email Us</h3>
+                                <p><a href="mailto:hello@bookshop-demo.example">hello@bookshop-demo.example</a></p>
+                                <p>Reader enquiries answered within one business day.</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-card">
+                            <div class="contact-icon">☎</div>
+                            <div>
+                                <h3>Call the Bookshop</h3>
+                                <p><a href="tel:+918041235678">+91 80 4123 5678</a></p>
+                                <p>Monday to Saturday, 10:00 AM – 7:00 PM IST</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-card">
+                            <div class="contact-icon">✦</div>
+                            <div>
+                                <h3>Visit Our Reading Room</h3>
+                                <p>24 Heritage Arcade, MG Road</p>
+                                <p>Bengaluru, Karnataka 560001, India</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-card">
+                            <div class="contact-icon">❖</div>
+                            <div>
+                                <h3>Opening Hours</h3>
+                                <table class="hours-table">
+                                    <tbody>
+                                        <tr>
+                                            <td>Monday – Friday</td>
+                                            <td>10:00 AM – 7:00 PM</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Saturday</td>
+                                            <td>10:00 AM – 8:00 PM</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Sunday</td>
+                                            <td>11:00 AM – 5:00 PM</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="map-placeholder">
+                        <span>◈</span>
+                        <h3>Heritage Arcade Reading Room</h3>
+                        <p>200 metres from MG Road Metro Station, Central Bengaluru</p>
+                    </div>
+                </aside>
+
+                <!-- Column 2: Contact Form -->
+                <div class="form-card">
+                    <h2>Send Us a Message</h2>
+                    <p>
+                        This contact form demonstrates native HTML validation and CSS form pseudo-classes
+                        (:focus, :required, :valid, :invalid and :disabled). No message is transmitted to a server.
+                    </p>
+
+                    <form id="contactForm" action="#contactMessage" method="get" onsubmit="return sendMessage();">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="contactName" class="label-required">Your Name</label>
+                                <input
+                                    type="text"
+                                    id="contactName"
+                                    name="name"
+                                    class="form-control"
+                                    placeholder="e.g. Kavya Nair"
+                                    minlength="2"
+                                    required
+                                >
+                                <span class="field-hint">Please enter your name (at least 2 characters).</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contactEmail" class="label-required">Email Address</label>
+                                <input
+                                    type="email"
+                                    id="contactEmail"
+                                    name="email"
+                                    class="form-control"
+                                    placeholder="kavya@example.com"
+                                    required
+                                >
+                                <span class="field-hint">Please enter a valid email address (for example name@domain.com).</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contactSubject" class="label-required">Subject</label>
+                                <input
+                                    type="text"
+                                    id="contactSubject"
+                                    name="subject"
+                                    class="form-control"
+                                    placeholder="Book recommendation or order enquiry"
+                                    minlength="3"
+                                    required
+                                >
+                                <span class="field-hint">Please enter a short subject (at least 3 characters).</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="enquiryRef">Enquiry Desk Channel</label>
+                                <input
+                                    type="text"
+                                    id="enquiryRef"
+                                    name="channel"
+                                    class="form-control"
+                                    value="Bengaluru Reading Desk (Demo)"
+                                    disabled
+                                >
+                                <span class="form-help">Demonstrates the CSS :disabled form state.</span>
+                            </div>
+
+                            <div class="form-group form-group-full">
+                                <label for="contactText" class="label-required">Message</label>
+                                <textarea
+                                    id="contactText"
+                                    name="message"
+                                    class="form-control"
+                                    placeholder="Tell us which books or subjects you are exploring..."
+                                    minlength="10"
+                                    required
+                                ></textarea>
+                                <span class="field-hint">Please write a message of at least 10 characters.</span>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Submit Message (Demo)</button>
+                            <button type="button" class="btn btn-outline" disabled>Live Chat (Offline)</button>
+                        </div>
+
+                        <div class="validation-legend">
+                            <span class="legend-item"><span class="legend-swatch swatch-focus"></span> Focus / Required</span>
+                            <span class="legend-item"><span class="legend-swatch swatch-valid"></span> Valid input</span>
+                            <span class="legend-item"><span class="legend-swatch swatch-invalid"></span> Invalid input</span>
+                            <span class="legend-item"><span class="legend-swatch swatch-disabled"></span> Disabled field</span>
+                        </div>
+
+                        <div id="contactMessage" class="form-message"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="brand">
+                    <img src="images/logo.png" alt="BookShop emblem" class="brand-logo">
+                    <span class="brand-text">Book<span class="brand-accent">Shop</span></span>
+                </a>
+                <p>
+                    An independent online bookstore demonstration celebrating thoughtful books,
+                    classic typography and calm browsing across every screen.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="books.html">Browse Books</a></li>
+                    <li><a href="book-details.html">Featured Book Details</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html#compare-books">Compare Books</a></li>
+                    <li><a href="index.html#reader-reviews">Reader Reviews</a></li>
+                    <li><a href="books.html#cat-fiction">Fiction &amp; Science Shelves</a></li>
+                    <li><a href="cart.html">Shopping Cart Demo</a></li>
+                    <li><a href="checkout.html">Checkout Demo</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contact Information</h4>
+                <ul>
+                    <li>24 Heritage Arcade, MG Road, Bengaluru 560001</li>
+                    <li>Phone: <a href="tel:+918041235678">+91 80 4123 5678</a></li>
+                    <li>Email: <a href="mailto:hello@bookshop-demo.example">hello@bookshop-demo.example</a></li>
+                    <li>Hours: Mon – Sat, 10:00 AM – 7:00 PM</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 BookShop. All rights reserved.</p>
+                <p>Educational frontend project built with HTML, CSS and introductory Vanilla JavaScript.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

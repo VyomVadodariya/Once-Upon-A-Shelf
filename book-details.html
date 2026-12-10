@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Lantern Keeper's Daughter – Book Details | BookShop</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="top-bar">
+        <p>
+            Free standard delivery on orders of ₹999+ | Use code
+            <span class="top-bar-demo">SHELF150</span> in the Cart Demo |
+            <span class="top-bar-demo">Frontend Educational Demonstration</span>
+        </p>
+    </div>
+
+    <!-- Header and Navigation -->
+    <header class="site-header" id="siteHeader">
+        <div class="container nav-container">
+            <a href="index.html" class="brand">
+                <img src="images/logo.png" alt="BookShop emblem" class="brand-logo">
+                <span class="brand-text">Book<span class="brand-accent">Shop</span></span>
+            </a>
+
+            <input type="checkbox" id="navToggle" class="nav-toggle">
+            <label for="navToggle" class="nav-toggle-label" title="Toggle navigation menu">
+                <span class="hamburger"></span>
+            </label>
+
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="books.html" class="nav-link active">Browse Books</a></li>
+                    <li><a href="index.html#categories" class="nav-link">Categories</a></li>
+                    <li><a href="index.html#best-sellers" class="nav-link">Best Sellers</a></li>
+                    <li><a href="#compare-editions" class="nav-link">Compare</a></li>
+                    <li><a href="#reader-reviews" class="nav-link">Reviews</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li>
+                        <a href="cart.html" class="nav-link nav-cart">
+                            <span>Cart</span>
+                            <span class="cart-count" id="cartCount">3</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="section">
+            <div class="container">
+                <!-- Back to Books link -->
+                <a href="books.html" class="back-link">← Back to Browse Books</a>
+
+                <!-- Demonstration disclosure -->
+                <div class="demo-note">
+                    <span class="demo-tag">Demo Page</span>
+                    <p>
+                        This page presents a detailed individual book view for our featured title.
+                        Because no database or URL query API is used in this frontend project, all
+                        "View Details" links open this complete sample book showcase.
+                    </p>
+                </div>
+
+                <!-- Two-column desktop / single-column mobile layout -->
+                <div class="details-grid">
+                    <!-- Column 1: Large Book Cover -->
+                    <aside class="details-cover">
+                        <img src="images/book-01.jpg" alt="The Lantern Keeper's Daughter large front cover">
+                    </aside>
+
+                    <!-- Column 2: Book Information -->
+                    <article class="details-info">
+                        <span class="book-category">Category: Fiction • Literary Coastal Drama</span>
+                        <h1>The Lantern Keeper's Daughter</h1>
+                        <p class="details-author">
+                            by <a href="books.html#cat-fiction">Meera Vashisht</a>
+                        </p>
+                        <p class="book-rating">
+                            ★★★★★ <span>4.9 / 5.0 (128 reader reviews – sample data)</span>
+                        </p>
+
+                        <!-- Price Box -->
+                        <div class="details-price-box">
+                            <span class="details-price">₹499</span>
+                            <span class="old-price">₹650</span>
+                            <span class="save-tag">Save ₹151 (23%)</span>
+                            <span class="stock-status">In Stock • Clothbound Hardcover</span>
+                        </div>
+
+                        <!-- Book Description -->
+                        <div class="details-description">
+                            <p>
+                                Set along a windswept headland on India's western coast,
+                                <span class="text-strong">The Lantern Keeper's Daughter</span> follows Ira Shenoy as
+                                she returns to the century-old cliffside lighthouse tended by three generations of her
+                                family before its brass Fresnel lamp is retired forever.
+                            </p>
+                            <p>
+                                Hidden inside the watch-room logbooks, Ira discovers decades of weather entries paired
+                                with unsent letters that quietly connect a missing hydrographer, a winter shipwreck of
+                                1968 and the silence between her father and aunt. Lyrical, humane and deeply evocative
+                                of sea air and salt stone, Meera Vashisht's novel is an unforgettable meditation on
+                                memory, stewardship and home.
+                            </p>
+                        </div>
+
+                        <!-- Add to Cart Demonstration Form -->
+                        <form class="details-cart-form" action="cart.html" method="get" onsubmit="return addDetailsToCart();">
+                            <div class="qty-group">
+                                <label for="detailsQty">Quantity (1–5)</label>
+                                <input
+                                    type="number"
+                                    id="detailsQty"
+                                    name="qty"
+                                    class="qty-input"
+                                    value="1"
+                                    min="1"
+                                    max="5"
+                                    required
+                                >
+                            </div>
+                            <button type="submit" class="btn btn-primary">Add to Cart (Demo)</button>
+                            <button type="button" class="btn btn-outline" onclick="addToWishlist()">Save to Wishlist</button>
+                        </form>
+
+                        <div id="detailsMessage" class="form-message"></div>
+
+                        <!-- Bookstore Perks -->
+                        <div class="details-perks">
+                            <div class="perk">
+                                <span>✦</span>
+                                Archival Acid-Free Paper
+                            </div>
+                            <div class="perk">
+                                <span>✦</span>
+                                Free Delivery Over ₹999
+                            </div>
+                            <div class="perk">
+                                <span>✦</span>
+                                Ribbon Bookmark Included
+                            </div>
+                        </div>
+
+                        <!-- Publication Information and Book Details Table -->
+                        <div class="details-section">
+                            <h2>Publication &amp; Book Details</h2>
+                            <table class="spec-table">
+                                <tbody>
+                                    <tr>
+                                        <th>Title</th>
+                                        <td>The Lantern Keeper's Daughter</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Author</th>
+                                        <td>Meera Vashisht</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Category</th>
+                                        <td>Fiction (Literary &amp; Historical)</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Publisher</th>
+                                        <td>Harbourlight Press, Mumbai</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Publication Date</th>
+                                        <td>14 September 2026 (First Hardcover Edition)</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Language</th>
+                                        <td>English</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Pages</th>
+                                        <td>368 pages</td>
+                                    </tr>
+                                    <tr>
+                                        <th>ISBN-13</th>
+                                        <td>978-93-5550-104-8</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Dimensions</th>
+                                        <td>14.5 cm × 22.2 cm × 2.8 cm</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Reader Reviews & Write a Review Section -->
+                        <div class="details-section" id="reader-reviews">
+                            <h2>Reader Reviews &amp; Write a Review</h2>
+
+                            <div id="detailReviewPreview" class="user-reviews-list"></div>
+
+                            <div class="review-card">
+                                <span class="review-stars">★★★★★</span>
+                                <h3>"Every page carries the sound of waves and wind."</h3>
+                                <p>
+                                    A rare novel that reads slowly in the best possible way—rich with coastal history
+                                    and characters you keep thinking about weeks later. — Siddharth K., Pune
+                                </p>
+                            </div>
+                            <div class="review-card">
+                                <span class="review-stars">★★★★★</span>
+                                <h3>"Beautifully written and plotted."</h3>
+                                <p>
+                                    The lighthouse logbook entries weave seamlessly into Ira's present-day search.
+                                    Ideal for book clubs. — Devika R., Kochi
+                                </p>
+                            </div>
+
+                            <!-- Write a Review Form for This Book -->
+                            <div class="form-card">
+                                <h3>Review This Edition</h3>
+                                <p>Share your impression of <span class="text-strong">The Lantern Keeper's Daughter</span> (frontend demonstration).</p>
+
+                                <form id="bookReviewForm" class="review-form-stack" action="#reader-reviews" method="get" onsubmit="return submitBookReview();">
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label for="detailReviewerName" class="label-required">Your Name</label>
+                                            <input
+                                                type="text"
+                                                id="detailReviewerName"
+                                                name="name"
+                                                class="form-control"
+                                                placeholder="e.g. Rohan Deshmukh"
+                                                minlength="2"
+                                                required
+                                            >
+                                            <span class="field-hint">Please enter your name.</span>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="detailReviewRating" class="label-required">Rating</label>
+                                            <select id="detailReviewRating" name="rating" class="form-control" required>
+                                                <option value="5" selected>★★★★★ – 5 / 5</option>
+                                                <option value="4">★★★★☆ – 4 / 5</option>
+                                                <option value="3">★★★☆☆ – 3 / 5</option>
+                                                <option value="2">★★☆☆☆ – 2 / 5</option>
+                                                <option value="1">★☆☆☆☆ – 1 / 5</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="form-group form-group-full">
+                                            <label for="detailReviewTitle" class="label-required">Review Headline</label>
+                                            <input
+                                                type="text"
+                                                id="detailReviewTitle"
+                                                name="headline"
+                                                class="form-control"
+                                                placeholder="Short summary of your review"
+                                                minlength="3"
+                                                required
+                                            >
+                                            <span class="field-hint">Please add a short headline.</span>
+                                        </div>
+
+                                        <div class="form-group form-group-full">
+                                            <label for="detailReviewComment" class="label-required">Review Commentary</label>
+                                            <textarea
+                                                id="detailReviewComment"
+                                                name="comment"
+                                                class="form-control"
+                                                placeholder="What did you enjoy about this book?"
+                                                minlength="10"
+                                                required
+                                            ></textarea>
+                                            <span class="field-hint">Please write at least 10 characters.</span>
+                                        </div>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary">Submit Book Review (Demo)</button>
+                                </form>
+
+                                <div id="detailReviewMessage" class="form-message"></div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Compare With Similar Editions -->
+        <section class="section section-alt" id="compare-editions">
+            <div class="container">
+                <div class="section-header">
+                    <span class="eyebrow">Compare Similar Reads</span>
+                    <h2>Compare Coastal &amp; Maritime Editions</h2>
+                    <p>See how this featured novel compares with two related maritime titles in our catalogue.</p>
+                </div>
+
+                <div class="compare-table-wrap">
+                    <table class="compare-table">
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>
+                                    <div class="compare-book-head">
+                                        <img src="images/book-01.jpg" alt="The Lantern Keeper's Daughter cover">
+                                        <h3>The Lantern Keeper's Daughter</h3>
+                                        <span>Meera Vashisht (This Book)</span>
+                                    </div>
+                                </th>
+                                <th>
+                                    <div class="compare-book-head">
+                                        <img src="images/book-02.jpg" alt="Salt and Silence cover">
+                                        <h3>Salt and Silence</h3>
+                                        <span>Daniel Okafor</span>
+                                    </div>
+                                </th>
+                                <th>
+                                    <div class="compare-book-head">
+                                        <img src="images/book-13.jpg" alt="Empires of the Monsoon cover">
+                                        <h3>Empires of the Monsoon</h3>
+                                        <span>Vikram Sethi</span>
+                                    </div>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th>Category</th>
+                                <td>Literary Fiction</td>
+                                <td>Contemporary Fiction</td>
+                                <td>Maritime History</td>
+                            </tr>
+                            <tr>
+                                <th>Binding</th>
+                                <td>Clothbound Hardcover</td>
+                                <td>Trade Paperback</td>
+                                <td>Hardcover</td>
+                            </tr>
+                            <tr>
+                                <th>Pages</th>
+                                <td>368 pages</td>
+                                <td>284 pages</td>
+                                <td>420 pages</td>
+                            </tr>
+                            <tr>
+                                <th>Rating</th>
+                                <td><span class="compare-stars">★★★★★</span> 4.9 / 5.0</td>
+                                <td><span class="compare-stars">★★★★★</span> 4.7 / 5.0</td>
+                                <td><span class="compare-stars">★★★★★</span> 4.9 / 5.0</td>
+                            </tr>
+                            <tr>
+                                <th>Price</th>
+                                <td><span class="compare-price">₹499</span></td>
+                                <td><span class="compare-price">₹449</span></td>
+                                <td><span class="compare-price">₹649</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Related Books -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header-row">
+                    <div>
+                        <span class="eyebrow">Continue Exploring</span>
+                        <h2>Readers Also Enjoyed</h2>
+                    </div>
+                    <a href="books.html" class="btn btn-outline">Full Catalogue →</a>
+                </div>
+
+                <div class="book-grid">
+                    <article class="book-card">
+                        <div class="book-cover">
+                            <img src="images/book-02.jpg" alt="Salt and Silence cover">
+                        </div>
+                        <div class="book-info">
+                            <span class="book-category">Fiction</span>
+                            <h3 class="book-title"><a href="book-details.html">Salt and Silence</a></h3>
+                            <p class="book-author">by Daniel Okafor</p>
+                            <p class="book-desc">Two brothers rebuild a wooden fishing boat and mend years of unspoken distance.</p>
+                            <div class="book-price-row">
+                                <span class="book-price">₹449</span>
+                            </div>
+                            <div class="book-actions">
+                                <a href="books.html#cat-fiction" class="btn btn-outline btn-small">On Shelf</a>
+                                <button type="button" class="btn btn-primary btn-small" onclick="addToCart('Salt and Silence')">Add to Cart</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="book-card">
+                        <div class="book-cover">
+                            <img src="images/book-12.jpg" alt="The Mapmaker's Journey cover">
+                        </div>
+                        <div class="book-info">
+                            <span class="book-category">Biography</span>
+                            <h3 class="book-title"><a href="book-details.html">The Mapmaker's Journey</a></h3>
+                            <p class="book-author">by Thomas Reid</p>
+                            <p class="book-desc">An explorer-cartographer's notebooks from uncharted coastlines and mountain ridges.</p>
+                            <div class="book-price-row">
+                                <span class="book-price">₹575</span>
+                            </div>
+                            <div class="book-actions">
+                                <a href="books.html#cat-biography" class="btn btn-outline btn-small">On Shelf</a>
+                                <button type="button" class="btn btn-primary btn-small" onclick="addToCart('The Mapmaker\'s Journey')">Add to Cart</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="book-card">
+                        <div class="book-cover">
+                            <img src="images/book-13.jpg" alt="Empires of the Monsoon cover">
+                        </div>
+                        <div class="book-info">
+                            <span class="book-category">History</span>
+                            <h3 class="book-title"><a href="book-details.html">Empires of the Monsoon</a></h3>
+                            <p class="book-author">by Vikram Sethi</p>
+                            <p class="book-desc">Sailors, harbours and seasonal winds across the historic Indian Ocean world.</p>
+                            <div class="book-price-row">
+                                <span class="book-price">₹649</span>
+                            </div>
+                            <div class="book-actions">
+                                <a href="books.html#cat-history" class="btn btn-outline btn-small">On Shelf</a>
+                                <button type="button" class="btn btn-primary btn-small" onclick="addToCart('Empires of the Monsoon')">Add to Cart</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="book-card">
+                        <div class="book-cover">
+                            <img src="images/book-09.jpg" alt="One Calm Hour cover">
+                        </div>
+                        <div class="book-info">
+                            <span class="book-category">Self-Help</span>
+                            <h3 class="book-title"><a href="book-details.html">One Calm Hour</a></h3>
+                            <p class="book-author">by Ananya Kapoor</p>
+                            <p class="book-desc">Gentle morning rituals for slowing down and reading with undivided attention.</p>
+                            <div class="book-price-row">
+                                <span class="book-price">₹399</span>
+                            </div>
+                            <div class="book-actions">
+                                <a href="books.html#cat-selfhelp" class="btn btn-outline btn-small">On Shelf</a>
+                                <button type="button" class="btn btn-primary btn-small" onclick="addToCart('One Calm Hour')">Add to Cart</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="brand">
+                    <img src="images/logo.png" alt="BookShop emblem" class="brand-logo">
+                    <span class="brand-text">Book<span class="brand-accent">Shop</span></span>
+                </a>
+                <p>
+                    An independent online bookstore demonstration celebrating thoughtful books,
+                    classic typography and calm browsing across every screen.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="books.html">Browse Books</a></li>
+                    <li><a href="book-details.html">Featured Book Details</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#compare-editions">Compare Similar Books</a></li>
+                    <li><a href="#reader-reviews">Reader Reviews</a></li>
+                    <li><a href="books.html#cat-fiction">Fiction &amp; Science Shelves</a></li>
+                    <li><a href="cart.html">Shopping Cart Demo</a></li>
+                    <li><a href="checkout.html">Checkout Demo</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contact Information</h4>
+                <ul>
+                    <li>24 Heritage Arcade, MG Road, Bengaluru 560001</li>
+                    <li>Phone: <a href="tel:+918041235678">+91 80 4123 5678</a></li>
+                    <li>Email: <a href="mailto:hello@bookshop-demo.example">hello@bookshop-demo.example</a></li>
+                    <li>Hours: Mon – Sat, 10:00 AM – 7:00 PM</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 BookShop. All rights reserved.</p>
+                <p>Educational frontend project built with HTML, CSS and introductory Vanilla JavaScript.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

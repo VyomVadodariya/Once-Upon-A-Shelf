@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart Demonstration – BookShop</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="top-bar">
+        <p>
+            Free standard delivery on orders of ₹999+ | Use code
+            <span class="top-bar-demo">SHELF150</span> in the Cart Demo |
+            <span class="top-bar-demo">Frontend Educational Demonstration</span>
+        </p>
+    </div>
+
+    <!-- Header and Navigation -->
+    <header class="site-header" id="siteHeader">
+        <div class="container nav-container">
+            <a href="index.html" class="brand">
+                <img src="images/logo.png" alt="BookShop emblem" class="brand-logo">
+                <span class="brand-text">Book<span class="brand-accent">Shop</span></span>
+            </a>
+
+            <input type="checkbox" id="navToggle" class="nav-toggle">
+            <label for="navToggle" class="nav-toggle-label" title="Toggle navigation menu">
+                <span class="hamburger"></span>
+            </label>
+
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="books.html" class="nav-link">Browse Books</a></li>
+                    <li><a href="index.html#categories" class="nav-link">Categories</a></li>
+                    <li><a href="index.html#best-sellers" class="nav-link">Best Sellers</a></li>
+                    <li><a href="index.html#compare-books" class="nav-link">Compare</a></li>
+                    <li><a href="index.html#reader-reviews" class="nav-link">Reviews</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li>
+                        <a href="cart.html" class="nav-link nav-cart active">
+                            <span>Cart</span>
+                            <span class="cart-count" id="cartCount">3</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Cart Heading -->
+        <section class="page-hero">
+            <div class="container">
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a>
+                    <span>/</span>
+                    <span>Shopping Cart</span>
+                </div>
+                <h1>Your Shopping Cart</h1>
+                <p>Review sample editions, test quantity calculations and explore our checkout demonstration.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <!-- Checkout progress indicator -->
+                <ol class="checkout-steps">
+                    <li class="step-current"><span>1</span> Shopping Cart</li>
+                    <li><span>2</span> Customer &amp; Delivery</li>
+                    <li><span>3</span> Confirmation Demo</li>
+                </ol>
+
+                <!-- Clear static / non-persistent cart demonstration notice -->
+                <div class="demo-note">
+                    <span class="demo-tag">Cart Demo</span>
+                    <p>
+                        This page displays a realistic sample shopping cart. No browser storage, database or
+                        backend session is used, so items are not saved across page reloads. You can adjust
+                        quantities (0–10) below and click "Recalculate Totals" or test coupon code
+                        <span class="text-strong">SHELF150</span> on this page.
+                    </p>
+                </div>
+
+                <div class="cart-layout">
+                    <!-- Cart Items Table wrapped in a Form -->
+                    <form class="cart-table-wrap" action="#cartSummary" method="get" onsubmit="return updateCart();">
+                        <table class="cart-table">
+                            <thead>
+                                <tr>
+                                    <th>Book</th>
+                                    <th>Price</th>
+                                    <th>Quantity</th>
+                                    <th>Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Sample Cart Item 1 -->
+                                <tr>
+                                    <td>
+                                        <div class="cart-product">
+                                            <img src="images/book-01.jpg" alt="The Lantern Keeper's Daughter cover">
+                                            <div>
+                                                <h3><a href="book-details.html">The Lantern Keeper's Daughter</a></h3>
+                                                <p>by Meera Vashisht • Hardcover</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="cart-price">
+                                        <span class="cell-label">Price</span>
+                                        <span>₹499</span>
+                                    </td>
+                                    <td>
+                                        <span class="cell-label">Quantity</span>
+                                        <label for="qty1" class="cell-label">Qty</label>
+                                        <input
+                                            type="number"
+                                            id="qty1"
+                                            name="qty1"
+                                            class="qty-input"
+                                            value="1"
+                                            min="0"
+                                            max="10"
+                                            required
+                                            onchange="updateCart()"
+                                        >
+                                    </td>
+                                    <td class="cart-subtotal">
+                                        <span class="cell-label">Subtotal</span>
+                                        <span id="subtotal1">₹499</span>
+                                    </td>
+                                </tr>
+
+                                <!-- Sample Cart Item 2 -->
+                                <tr>
+                                    <td>
+                                        <div class="cart-product">
+                                            <img src="images/book-03.jpg" alt="The Quiet Universe cover">
+                                            <div>
+                                                <h3><a href="book-details.html">The Quiet Universe</a></h3>
+                                                <p>by Dr. Aarav Menon • Illustrated Hardcover</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="cart-price">
+                                        <span class="cell-label">Price</span>
+                                        <span>₹599</span>
+                                    </td>
+                                    <td>
+                                        <span class="cell-label">Quantity</span>
+                                        <label for="qty2" class="cell-label">Qty</label>
+                                        <input
+                                            type="number"
+                                            id="qty2"
+                                            name="qty2"
+                                            class="qty-input"
+                                            value="1"
+                                            min="0"
+                                            max="10"
+                                            required
+                                            onchange="updateCart()"
+                                        >
+                                    </td>
+                                    <td class="cart-subtotal">
+                                        <span class="cell-label">Subtotal</span>
+                                        <span id="subtotal2">₹599</span>
+                                    </td>
+                                </tr>
+
+                                <!-- Sample Cart Item 3 -->
+                                <tr>
+                                    <td>
+                                        <div class="cart-product">
+                                            <img src="images/book-09.jpg" alt="One Calm Hour cover">
+                                            <div>
+                                                <h3><a href="book-details.html">One Calm Hour</a></h3>
+                                                <p>by Ananya Kapoor • Paperback</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="cart-price">
+                                        <span class="cell-label">Price</span>
+                                        <span>₹399</span>
+                                    </td>
+                                    <td>
+                                        <span class="cell-label">Quantity</span>
+                                        <label for="qty3" class="cell-label">Qty</label>
+                                        <input
+                                            type="number"
+                                            id="qty3"
+                                            name="qty3"
+                                            class="qty-input"
+                                            value="1"
+                                            min="0"
+                                            max="10"
+                                            required
+                                            onchange="updateCart()"
+                                        >
+                                    </td>
+                                    <td class="cart-subtotal">
+                                        <span class="cell-label">Subtotal</span>
+                                        <span id="subtotal3">₹399</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="cart-actions">
+                            <a href="books.html" class="btn btn-outline">← Continue Shopping</a>
+                            <div class="cart-actions-right">
+                                <button type="button" class="btn btn-outline" onclick="applyCoupon()">Apply Coupon (SHELF150)</button>
+                                <button type="submit" class="btn btn-dark">Recalculate Totals</button>
+                            </div>
+                        </div>
+
+                        <div id="cartMessage" class="form-message"></div>
+                    </form>
+
+                    <!-- Cart Summary Sidebar -->
+                    <aside class="summary-card" id="cartSummary">
+                        <h2>Order Summary</h2>
+
+                        <div class="summary-row">
+                            <span>Books in Cart</span>
+                            <span id="summaryItems">3</span>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>Books Subtotal</span>
+                            <span id="summarySubtotal">₹1497</span>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>Standard Delivery</span>
+                            <span id="summaryDelivery">Free</span>
+                        </div>
+
+                        <div class="summary-row summary-discount">
+                            <span>Coupon Discount</span>
+                            <span id="summaryDiscount">– ₹0</span>
+                        </div>
+
+                        <div class="summary-row summary-total">
+                            <span>Total Amount</span>
+                            <span id="summaryTotal">₹1497</span>
+                        </div>
+
+                        <a href="checkout.html" class="btn btn-primary btn-block">Proceed to Checkout →</a>
+                        <a href="books.html" class="btn btn-outline btn-block">Continue Shopping</a>
+
+                        <p class="summary-note">
+                            Free standard delivery applies to orders of ₹999 and above. Demonstration totals only.
+                        </p>
+                    </aside>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="brand">
+                    <img src="images/logo.png" alt="BookShop emblem" class="brand-logo">
+                    <span class="brand-text">Book<span class="brand-accent">Shop</span></span>
+                </a>
+                <p>
+                    An independent online bookstore demonstration celebrating thoughtful books,
+                    classic typography and calm browsing across every screen.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="books.html">Browse Books</a></li>
+                    <li><a href="book-details.html">Featured Book Details</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html#compare-books">Compare Books</a></li>
+                    <li><a href="index.html#reader-reviews">Reader Reviews</a></li>
+                    <li><a href="books.html#cat-fiction">Fiction &amp; Science Shelves</a></li>
+                    <li><a href="cart.html">Shopping Cart Demo</a></li>
+                    <li><a href="checkout.html">Checkout Demo</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contact Information</h4>
+                <ul>
+                    <li>24 Heritage Arcade, MG Road, Bengaluru 560001</li>
+                    <li>Phone: <a href="tel:+918041235678">+91 80 4123 5678</a></li>
+                    <li>Email: <a href="mailto:hello@bookshop-demo.example">hello@bookshop-demo.example</a></li>
+                    <li>Hours: Mon – Sat, 10:00 AM – 7:00 PM</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 BookShop. All rights reserved.</p>
+                <p>Educational frontend project built with HTML, CSS and introductory Vanilla JavaScript.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout Demonstration – BookShop</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="top-bar">
+        <p>
+            Free standard delivery on orders of ₹999+ | Use code
+            <span class="top-bar-demo">SHELF150</span> in the Cart Demo |
+            <span class="top-bar-demo">Frontend Educational Demonstration</span>
+        </p>
+    </div>
+
+    <!-- Header and Navigation -->
+    <header class="site-header" id="siteHeader">
+        <div class="container nav-container">
+            <a href="index.html" class="brand">
+                <img src="images/logo.png" alt="BookShop emblem" class="brand-logo">
+                <span class="brand-text">Book<span class="brand-accent">Shop</span></span>
+            </a>
+
+            <input type="checkbox" id="navToggle" class="nav-toggle">
+            <label for="navToggle" class="nav-toggle-label" title="Toggle navigation menu">
+                <span class="hamburger"></span>
+            </label>
+
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="books.html" class="nav-link">Browse Books</a></li>
+                    <li><a href="index.html#categories" class="nav-link">Categories</a></li>
+                    <li><a href="index.html#best-sellers" class="nav-link">Best Sellers</a></li>
+                    <li><a href="index.html#compare-books" class="nav-link">Compare</a></li>
+                    <li><a href="index.html#reader-reviews" class="nav-link">Reviews</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li>
+                        <a href="cart.html" class="nav-link nav-cart">
+                            <span>Cart</span>
+                            <span class="cart-count" id="cartCount">3</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Page Heading -->
+        <section class="page-hero">
+            <div class="container">
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a>
+                    <span>/</span>
+                    <a href="cart.html">Cart</a>
+                    <span>/</span>
+                    <span>Checkout</span>
+                </div>
+                <h1>Checkout Demonstration</h1>
+                <p>Complete sample customer and delivery details to preview our frontend order confirmation flow.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <!-- Progress Indicator -->
+                <ol class="checkout-steps">
+                    <li class="step-done"><span>✓</span> Shopping Cart</li>
+                    <li class="step-current"><span>2</span> Customer &amp; Delivery</li>
+                    <li><span>3</span> Confirmation Demo</li>
+                </ol>
+
+                <!-- Explicit Payment & Order Disclaimer -->
+                <div class="demo-note">
+                    <span class="demo-tag">Demo Only</span>
+                    <p>
+                        This checkout form is an educational frontend demonstration. Do not enter real financial
+                        details—we never request card numbers, UPI PINs or passwords, and no real order or payment
+                        is ever processed or stored.
+                    </p>
+                </div>
+
+                <div class="checkout-layout">
+                    <!-- Customer & Delivery Form -->
+                    <div class="form-card">
+                        <h2>Customer &amp; Delivery Information</h2>
+                        <p>Fields marked with an asterisk (*) use native HTML validation.</p>
+
+                        <form id="checkoutForm" action="#orderMessage" method="get" onsubmit="return placeOrder();">
+                            <h3 class="form-section-title"><span>1</span> Contact Details</h3>
+
+                            <div class="form-grid">
+                                <div class="form-group form-group-full">
+                                    <label for="fullName" class="label-required">Full Name</label>
+                                    <input
+                                        type="text"
+                                        id="fullName"
+                                        name="fullName"
+                                        class="form-control"
+                                        placeholder="e.g. Aarav Kulkarni"
+                                        minlength="2"
+                                        required
+                                    >
+                                    <span class="field-hint">Please enter your full name (at least 2 characters).</span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="checkoutEmail" class="label-required">Email Address</label>
+                                    <input
+                                        type="email"
+                                        id="checkoutEmail"
+                                        name="email"
+                                        class="form-control"
+                                        placeholder="reader@example.com"
+                                        required
+                                    >
+                                    <span class="field-hint">Please enter a valid email address.</span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="phone" class="label-required">Phone Number (10 digits)</label>
+                                    <input
+                                        type="tel"
+                                        id="phone"
+                                        name="phone"
+                                        class="form-control"
+                                        placeholder="9876543210"
+                                        pattern="[0-9]{10}"
+                                        required
+                                    >
+                                    <span class="field-hint">Please enter a 10-digit phone number without spaces.</span>
+                                </div>
+                            </div>
+
+                            <h3 class="form-section-title"><span>2</span> Delivery Address</h3>
+
+                            <div class="form-grid">
+                                <div class="form-group form-group-full">
+                                    <label for="address" class="label-required">Street &amp; House Delivery Address</label>
+                                    <input
+                                        type="text"
+                                        id="address"
+                                        name="address"
+                                        class="form-control"
+                                        placeholder="Flat 4B, Banyan Court, 12th Cross, Indiranagar"
+                                        minlength="5"
+                                        required
+                                    >
+                                    <span class="field-hint">Please enter a complete street delivery address.</span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="city" class="label-required">City</label>
+                                    <input
+                                        type="text"
+                                        id="city"
+                                        name="city"
+                                        class="form-control"
+                                        placeholder="Bengaluru"
+                                        minlength="2"
+                                        required
+                                    >
+                                    <span class="field-hint">Please enter your city.</span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="state" class="label-required">State</label>
+                                    <input
+                                        type="text"
+                                        id="state"
+                                        name="state"
+                                        class="form-control"
+                                        placeholder="Karnataka"
+                                        minlength="2"
+                                        required
+                                    >
+                                    <span class="field-hint">Please enter your state.</span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="pincode" class="label-required">PIN Code (6 digits)</label>
+                                    <input
+                                        type="text"
+                                        id="pincode"
+                                        name="pincode"
+                                        class="form-control"
+                                        placeholder="560038"
+                                        pattern="[0-9]{6}"
+                                        required
+                                    >
+                                    <span class="field-hint">Please enter a valid 6-digit Indian PIN code.</span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="country">Country</label>
+                                    <input
+                                        type="text"
+                                        id="country"
+                                        name="country"
+                                        class="form-control"
+                                        value="India (Domestic Shipping Demo)"
+                                        disabled
+                                    >
+                                </div>
+                            </div>
+
+                            <h3 class="form-section-title"><span>3</span> Delivery &amp; Demonstration Payment</h3>
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="deliveryMethod" class="label-required">Delivery Speed</label>
+                                    <select
+                                        id="deliveryMethod"
+                                        name="deliveryMethod"
+                                        class="form-control"
+                                        onchange="updateDelivery()"
+                                        required
+                                    >
+                                        <option value="standard">Standard Book Post (Free over ₹999)</option>
+                                        <option value="express">Express Courier (2–3 Days – ₹149)</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="paymentMethod" class="label-required">Payment Method (Demo Only)</label>
+                                    <select
+                                        id="paymentMethod"
+                                        name="paymentMethod"
+                                        class="form-control"
+                                        required
+                                    >
+                                        <option value="">-- Select a demonstration option --</option>
+                                        <option value="Cash on Delivery (Demo)">Cash on Delivery (Demonstration)</option>
+                                        <option value="Pay at Doorstep QR (Demo)">Pay at Doorstep QR (Demonstration)</option>
+                                        <option value="Bookshop Counter Pickup (Demo)">Bookshop Counter Pickup (Demonstration)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="secure-note">
+                                <span>✦</span>
+                                <p>
+                                    No card numbers, bank details or real payment credentials are requested anywhere
+                                    on this website. Clicking "Place Order" opens a JavaScript confirmation dialogue.
+                                </p>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Place Order (Demonstration)</button>
+                                <a href="cart.html" class="btn btn-outline">← Back to Cart</a>
+                            </div>
+
+                            <div id="orderMessage" class="form-message"></div>
+                        </form>
+                    </div>
+
+                    <!-- Order Summary Sidebar -->
+                    <aside class="summary-card">
+                        <h2>Order Summary</h2>
+
+                        <div class="order-items">
+                            <div class="order-item">
+                                <img src="images/book-01.jpg" alt="The Lantern Keeper's Daughter cover">
+                                <div class="order-item-info">
+                                    <h3>The Lantern Keeper's Daughter</h3>
+                                    <p>Meera Vashisht • Qty: 1</p>
+                                </div>
+                                <span class="order-item-price">₹499</span>
+                            </div>
+
+                            <div class="order-item">
+                                <img src="images/book-03.jpg" alt="The Quiet Universe cover">
+                                <div class="order-item-info">
+                                    <h3>The Quiet Universe</h3>
+                                    <p>Dr. Aarav Menon • Qty: 1</p>
+                                </div>
+                                <span class="order-item-price">₹599</span>
+                            </div>
+
+                            <div class="order-item">
+                                <img src="images/book-09.jpg" alt="One Calm Hour cover">
+                                <div class="order-item-info">
+                                    <h3>One Calm Hour</h3>
+                                    <p>Ananya Kapoor • Qty: 1</p>
+                                </div>
+                                <span class="order-item-price">₹399</span>
+                            </div>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>Books Subtotal (3 items)</span>
+                            <span>₹1497</span>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>Delivery Charge</span>
+                            <span id="checkoutDelivery">Free</span>
+                        </div>
+
+                        <div class="summary-row summary-total">
+                            <span>Final Total</span>
+                            <span id="checkoutTotal">₹1497</span>
+                        </div>
+
+                        <p class="summary-note">
+                            Sample order totals shown for frontend checkout demonstration only.
+                        </p>
+                    </aside>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="brand">
+                    <img src="images/logo.png" alt="BookShop emblem" class="brand-logo">
+                    <span class="brand-text">Book<span class="brand-accent">Shop</span></span>
+                </a>
+                <p>
+                    An independent online bookstore demonstration celebrating thoughtful books,
+                    classic typography and calm browsing across every screen.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="books.html">Browse Books</a></li>
+                    <li><a href="book-details.html">Featured Book Details</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html#compare-books">Compare Books</a></li>
+                    <li><a href="index.html#reader-reviews">Reader Reviews</a></li>
+                    <li><a href="books.html#cat-fiction">Fiction &amp; Science Shelves</a></li>
+                    <li><a href="cart.html">Shopping Cart Demo</a></li>
+                    <li><a href="checkout.html">Checkout Demo</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contact Information</h4>
+                <ul>
+                    <li>24 Heritage Arcade, MG Road, Bengaluru 560001</li>
+                    <li>Phone: <a href="tel:+918041235678">+91 80 4123 5678</a></li>
+                    <li>Email: <a href="mailto:hello@bookshop-demo.example">hello@bookshop-demo.example</a></li>
+                    <li>Hours: Mon – Sat, 10:00 AM – 7:00 PM</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 BookShop. All rights reserved.</p>
+                <p>Educational frontend project built with HTML, CSS and introductory Vanilla JavaScript.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
