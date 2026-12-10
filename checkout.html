@@ -11,8 +11,8 @@
     <div class="top-bar">
         <p>
             Free standard delivery on orders of ₹999+ | Use code
-            <span class="top-bar-demo">SHELF150</span> in the Cart Demo |
-            <span class="top-bar-demo">Frontend Educational Demonstration</span>
+            <span class="top-bar-demo">SHELF150</span> or <span class="top-bar-demo">WELCOME100</span> |
+            <span class="top-bar-demo">Powered by Supabase</span>
         </p>
     </div>
 
@@ -42,7 +42,7 @@
                     <li>
                         <a href="cart.html" class="nav-link nav-cart">
                             <span>Cart</span>
-                            <span class="cart-count" id="cartCount">3</span>
+                            <span class="cart-count" id="cartCount">0</span>
                         </a>
                     </li>
                 </ul>
@@ -75,13 +75,13 @@
                     <li><span>3</span> Confirmation Demo</li>
                 </ol>
 
-                <!-- Explicit Payment & Order Disclaimer -->
+                <!-- Live Order Notice -->
                 <div class="demo-note">
-                    <span class="demo-tag">Demo Only</span>
+                    <span class="demo-tag">Live Orders</span>
                     <p>
-                        This checkout form is an educational frontend demonstration. Do not enter real financial
-                        details—we never request card numbers, UPI PINs or passwords, and no real order or payment
-                        is ever processed or stored.
+                        Orders placed here are saved directly to Supabase Postgres (`orders` and `order_items`)
+                        and clear your active cart automatically. No online card payment is charged—choose
+                        Cash on Delivery, Doorstep QR, or Counter Pickup.
                     </p>
                 </div>
 

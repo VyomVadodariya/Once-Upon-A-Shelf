@@ -1,19 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BookShop – Thoughtfully Curated Books for Curious Readers</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
     <!-- Top announcement and frontend demonstration banner -->
     <div class="top-bar">
         <p>
             Free standard delivery on orders of ₹999+ | Use code
-            <span class="top-bar-demo">SHELF150</span> in the Cart Demo |
-            <span class="top-bar-demo">Frontend Educational Demonstration</span>
+            <span class="top-bar-demo">SHELF150</span> or <span class="top-bar-demo">WELCOME100</span> |
+            <span class="top-bar-demo">Powered by Supabase</span>
         </p>
     </div>
 
@@ -46,7 +48,7 @@
                     <li>
                         <a href="cart.html" class="nav-link nav-cart">
                             <span>Cart</span>
-                            <span class="cart-count" id="cartCount">3</span>
+                            <span class="cart-count" id="cartCount">0</span>
                         </a>
                     </li>
                 </ul>
@@ -89,7 +91,8 @@
                 </div>
 
                 <div class="hero-image-wrap">
-                    <img src="images/hero.jpg" alt="Hardcover books stacked beside reading glasses and coffee" class="hero-image">
+                    <img src="images/hero.jpg" alt="Hardcover books stacked beside reading glasses and coffee"
+                        class="hero-image">
                     <div class="hero-badge">
                         <span class="hero-badge-title">Editor's Pick of the Month</span>
                         <span class="hero-badge-text">The Lantern Keeper's Daughter</span>
@@ -105,17 +108,13 @@
             <div class="container">
                 <div class="search-card">
                     <h2>Find Your Next Book</h2>
-                    <p>Search by book title below, or jump straight to a reading shelf. (Frontend search demonstration)</p>
+                    <p>Search by book title below, or jump straight to a reading shelf. (Frontend search demonstration)
+                    </p>
 
                     <form class="search-form" action="books.html" method="get" onsubmit="return searchBooks();">
                         <label for="searchInput">Search book title</label>
-                        <input
-                            type="search"
-                            id="searchInput"
-                            name="q"
-                            class="search-input"
-                            placeholder="Try 'The Quiet Universe', 'One Calm Hour', or 'Salt and Silence'..."
-                        >
+                        <input type="search" id="searchInput" name="q" class="search-input"
+                            placeholder="Try 'The Quiet Universe', 'One Calm Hour', or 'Salt and Silence'...">
                         <button type="submit" class="btn btn-dark">Search Books</button>
                     </form>
 
@@ -182,7 +181,8 @@
                 <div class="section-header">
                     <span class="eyebrow">Explore by Subject</span>
                     <h2>Featured Categories</h2>
-                    <p>Browse eight carefully curated shelves spanning imaginative storytelling, scientific wonder and practical wisdom.</p>
+                    <p>Browse eight carefully curated shelves spanning imaginative storytelling, scientific wonder and
+                        practical wisdom.</p>
                 </div>
 
                 <div class="category-grid">
@@ -200,7 +200,8 @@
 
                     <a href="books.html#cat-science" class="category-card cat-science">
                         <div class="category-covers">
-                            <img src="images/book-04.jpg" alt="Cells, Stars and Everything Between cover" class="cover-back">
+                            <img src="images/book-04.jpg" alt="Cells, Stars and Everything Between cover"
+                                class="cover-back">
                             <img src="images/book-03.jpg" alt="The Quiet Universe cover" class="cover-front">
                         </div>
                         <div class="category-info">
@@ -272,7 +273,8 @@
 
                     <a href="books.html#cat-philosophy" class="category-card cat-philosophy">
                         <div class="category-covers">
-                            <img src="images/book-16.jpg" alt="Questions Under the Banyan Tree cover" class="cover-back">
+                            <img src="images/book-16.jpg" alt="Questions Under the Banyan Tree cover"
+                                class="cover-back">
                             <img src="images/book-15.jpg" alt="The Examined Morning cover" class="cover-front">
                         </div>
                         <div class="category-info">
@@ -310,14 +312,16 @@
                             <span class="book-category">Fiction</span>
                             <h3 class="book-title"><a href="book-details.html">The Lantern Keeper's Daughter</a></h3>
                             <p class="book-author">by Meera Vashisht</p>
-                            <p class="book-desc">An atmospheric coastal novel of family secrets, lost letters and a lighthouse standing watch over stormy waters.</p>
+                            <p class="book-desc">An atmospheric coastal novel of family secrets, lost letters and a
+                                lighthouse standing watch over stormy waters.</p>
                             <div class="book-price-row">
                                 <span class="book-price">₹499</span>
                                 <span class="old-price">₹650</span>
                             </div>
                             <div class="book-actions">
                                 <a href="book-details.html" class="btn btn-outline btn-small">View Details</a>
-                                <button type="button" class="btn btn-primary btn-small" onclick="addToCart('The Lantern Keeper\'s Daughter')">Add to Cart</button>
+                                <button type="button" class="btn btn-primary btn-small"
+                                    onclick="addToCart('The Lantern Keeper\'s Daughter')">Add to Cart</button>
                             </div>
                         </div>
                     </article>
@@ -332,14 +336,16 @@
                             <span class="book-category">Science</span>
                             <h3 class="book-title"><a href="book-details.html">The Quiet Universe</a></h3>
                             <p class="book-author">by Dr. Aarav Menon</p>
-                            <p class="book-desc">A lucid journey through dark skies, distant galaxies and the quiet physical laws shaping cosmic time.</p>
+                            <p class="book-desc">A lucid journey through dark skies, distant galaxies and the quiet
+                                physical laws shaping cosmic time.</p>
                             <div class="book-price-row">
                                 <span class="book-price">₹599</span>
                                 <span class="old-price">₹750</span>
                             </div>
                             <div class="book-actions">
                                 <a href="book-details.html" class="btn btn-outline btn-small">View Details</a>
-                                <button type="button" class="btn btn-primary btn-small" onclick="addToCart('The Quiet Universe')">Add to Cart</button>
+                                <button type="button" class="btn btn-primary btn-small"
+                                    onclick="addToCart('The Quiet Universe')">Add to Cart</button>
                             </div>
                         </div>
                     </article>
@@ -354,13 +360,15 @@
                             <span class="book-category">Technology</span>
                             <h3 class="book-title"><a href="book-details.html">Code of Tomorrow</a></h3>
                             <p class="book-author">by Rohan Iyer</p>
-                            <p class="book-desc">Clear architectural principles for crafting dependable software in a rapidly shifting technological landscape.</p>
+                            <p class="book-desc">Clear architectural principles for crafting dependable software in a
+                                rapidly shifting technological landscape.</p>
                             <div class="book-price-row">
                                 <span class="book-price">₹649</span>
                             </div>
                             <div class="book-actions">
                                 <a href="book-details.html" class="btn btn-outline btn-small">View Details</a>
-                                <button type="button" class="btn btn-primary btn-small" onclick="addToCart('Code of Tomorrow')">Add to Cart</button>
+                                <button type="button" class="btn btn-primary btn-small"
+                                    onclick="addToCart('Code of Tomorrow')">Add to Cart</button>
                             </div>
                         </div>
                     </article>
@@ -374,13 +382,15 @@
                             <span class="book-category">Business</span>
                             <h3 class="book-title"><a href="book-details.html">Small Shop, Big Dreams</a></h3>
                             <p class="book-author">by Kabir Malhotra</p>
-                            <p class="book-desc">How independent neighbourhood ventures grow sustainably while keeping craft, integrity and customer trust intact.</p>
+                            <p class="book-desc">How independent neighbourhood ventures grow sustainably while keeping
+                                craft, integrity and customer trust intact.</p>
                             <div class="book-price-row">
                                 <span class="book-price">₹525</span>
                             </div>
                             <div class="book-actions">
                                 <a href="book-details.html" class="btn btn-outline btn-small">View Details</a>
-                                <button type="button" class="btn btn-primary btn-small" onclick="addToCart('Small Shop, Big Dreams')">Add to Cart</button>
+                                <button type="button" class="btn btn-primary btn-small"
+                                    onclick="addToCart('Small Shop, Big Dreams')">Add to Cart</button>
                             </div>
                         </div>
                     </article>
@@ -395,14 +405,16 @@
                             <span class="book-category">Self-Help</span>
                             <h3 class="book-title"><a href="book-details.html">One Calm Hour</a></h3>
                             <p class="book-author">by Ananya Kapoor</p>
-                            <p class="book-desc">Practical rituals for reclaiming sixty unhurried minutes each morning for reflection, reading and deep rest.</p>
+                            <p class="book-desc">Practical rituals for reclaiming sixty unhurried minutes each morning
+                                for reflection, reading and deep rest.</p>
                             <div class="book-price-row">
                                 <span class="book-price">₹399</span>
                                 <span class="old-price">₹499</span>
                             </div>
                             <div class="book-actions">
                                 <a href="book-details.html" class="btn btn-outline btn-small">View Details</a>
-                                <button type="button" class="btn btn-primary btn-small" onclick="addToCart('One Calm Hour')">Add to Cart</button>
+                                <button type="button" class="btn btn-primary btn-small"
+                                    onclick="addToCart('One Calm Hour')">Add to Cart</button>
                             </div>
                         </div>
                     </article>
@@ -416,13 +428,15 @@
                             <span class="book-category">Biography</span>
                             <h3 class="book-title"><a href="book-details.html">Ink and Iron</a></h3>
                             <p class="book-author">by Neha Joshi</p>
-                            <p class="book-desc">The inspiring portrait of pioneering printer and reformer Savitri Rao, who turned a tiny press into a movement.</p>
+                            <p class="book-desc">The inspiring portrait of pioneering printer and reformer Savitri Rao,
+                                who turned a tiny press into a movement.</p>
                             <div class="book-price-row">
                                 <span class="book-price">₹549</span>
                             </div>
                             <div class="book-actions">
                                 <a href="book-details.html" class="btn btn-outline btn-small">View Details</a>
-                                <button type="button" class="btn btn-primary btn-small" onclick="addToCart('Ink and Iron')">Add to Cart</button>
+                                <button type="button" class="btn btn-primary btn-small"
+                                    onclick="addToCart('Ink and Iron')">Add to Cart</button>
                             </div>
                         </div>
                     </article>
@@ -437,14 +451,16 @@
                             <span class="book-category">History</span>
                             <h3 class="book-title"><a href="book-details.html">Empires of the Monsoon</a></h3>
                             <p class="book-author">by Vikram Sethi</p>
-                            <p class="book-desc">A sweeping maritime history of sailors, spice ports and seasonal winds connecting Indian Ocean civilisations.</p>
+                            <p class="book-desc">A sweeping maritime history of sailors, spice ports and seasonal winds
+                                connecting Indian Ocean civilisations.</p>
                             <div class="book-price-row">
                                 <span class="book-price">₹649</span>
                                 <span class="old-price">₹799</span>
                             </div>
                             <div class="book-actions">
                                 <a href="book-details.html" class="btn btn-outline btn-small">View Details</a>
-                                <button type="button" class="btn btn-primary btn-small" onclick="addToCart('Empires of the Monsoon')">Add to Cart</button>
+                                <button type="button" class="btn btn-primary btn-small"
+                                    onclick="addToCart('Empires of the Monsoon')">Add to Cart</button>
                             </div>
                         </div>
                     </article>
@@ -458,13 +474,15 @@
                             <span class="book-category">Philosophy</span>
                             <h3 class="book-title"><a href="book-details.html">The Examined Morning</a></h3>
                             <p class="book-author">by Julian Ashford</p>
-                            <p class="book-desc">Short philosophical meditations linking classical ethics with quiet, thoughtful choices in modern daily life.</p>
+                            <p class="book-desc">Short philosophical meditations linking classical ethics with quiet,
+                                thoughtful choices in modern daily life.</p>
                             <div class="book-price-row">
                                 <span class="book-price">₹469</span>
                             </div>
                             <div class="book-actions">
                                 <a href="book-details.html" class="btn btn-outline btn-small">View Details</a>
-                                <button type="button" class="btn btn-primary btn-small" onclick="addToCart('The Examined Morning')">Add to Cart</button>
+                                <button type="button" class="btn btn-primary btn-small"
+                                    onclick="addToCart('The Examined Morning')">Add to Cart</button>
                             </div>
                         </div>
                     </article>
@@ -669,16 +687,20 @@
                             <tr>
                                 <th>Select Edition</th>
                                 <td>
-                                    <button type="button" class="btn btn-primary btn-small" onclick="addToCart('The Lantern Keeper\'s Daughter')">Add to Cart</button>
+                                    <button type="button" class="btn btn-primary btn-small"
+                                        onclick="addToCart('The Lantern Keeper\'s Daughter')">Add to Cart</button>
                                 </td>
                                 <td>
-                                    <button type="button" class="btn btn-primary btn-small" onclick="addToCart('The Quiet Universe')">Add to Cart</button>
+                                    <button type="button" class="btn btn-primary btn-small"
+                                        onclick="addToCart('The Quiet Universe')">Add to Cart</button>
                                 </td>
                                 <td>
-                                    <button type="button" class="btn btn-primary btn-small" onclick="addToCart('One Calm Hour')">Add to Cart</button>
+                                    <button type="button" class="btn btn-primary btn-small"
+                                        onclick="addToCart('One Calm Hour')">Add to Cart</button>
                                 </td>
                                 <td>
-                                    <button type="button" class="btn btn-primary btn-small" onclick="addToCart('Empires of the Monsoon')">Add to Cart</button>
+                                    <button type="button" class="btn btn-primary btn-small"
+                                        onclick="addToCart('Empires of the Monsoon')">Add to Cart</button>
                                 </td>
                             </tr>
                         </tbody>
@@ -695,7 +717,8 @@
                         <span class="demo-tag">Frontend Demo</span>
                     </div>
 
-                    <form class="comparator-controls" action="#compare-books" method="get" onsubmit="return compareSelectedBooks();">
+                    <form class="comparator-controls" action="#compare-books" method="get"
+                        onsubmit="return compareSelectedBooks();">
                         <div class="form-group">
                             <label for="compareBook1">First Book</label>
                             <select id="compareBook1" name="book1" class="form-control">
@@ -797,7 +820,8 @@
                                 <img src="images/book-01.jpg" alt="The Lantern Keeper's Daughter cover">
                                 <div>
                                     <span class="book-category">Fiction</span>
-                                    <a href="book-details.html" class="review-book-title">The Lantern Keeper's Daughter</a>
+                                    <a href="book-details.html" class="review-book-title">The Lantern Keeper's
+                                        Daughter</a>
                                     <span class="review-stars">★★★★★ (5/5)</span>
                                 </div>
                             </div>
@@ -862,14 +886,16 @@
                             (Frontend demonstration – reviews are not stored in a database.)
                         </p>
 
-                        <form id="homeReviewForm" class="review-form-stack" action="#reader-reviews" method="get" onsubmit="return submitHomeReview();">
+                        <form id="homeReviewForm" class="review-form-stack" action="#reader-reviews" method="get"
+                            onsubmit="return submitHomeReview();">
                             <div class="form-group">
                                 <label for="reviewBook" class="label-required">Select Book</label>
                                 <select id="reviewBook" name="book" class="form-control" required>
                                     <option value="The Lantern Keeper's Daughter">The Lantern Keeper's Daughter</option>
                                     <option value="Salt and Silence">Salt and Silence</option>
                                     <option value="The Quiet Universe">The Quiet Universe</option>
-                                    <option value="Cells, Stars and Everything Between">Cells, Stars and Everything Between</option>
+                                    <option value="Cells, Stars and Everything Between">Cells, Stars and Everything
+                                        Between</option>
                                     <option value="Code of Tomorrow">Code of Tomorrow</option>
                                     <option value="Small Shop, Big Dreams">Small Shop, Big Dreams</option>
                                     <option value="The Patient Investor">The Patient Investor</option>
@@ -881,15 +907,8 @@
 
                             <div class="form-group">
                                 <label for="reviewerName" class="label-required">Your Name</label>
-                                <input
-                                    type="text"
-                                    id="reviewerName"
-                                    name="reviewerName"
-                                    class="form-control"
-                                    placeholder="e.g. Aditi Sharma, Delhi"
-                                    minlength="2"
-                                    required
-                                >
+                                <input type="text" id="reviewerName" name="reviewerName" class="form-control"
+                                    placeholder="e.g. Aditi Sharma, Delhi" minlength="2" required>
                                 <span class="field-hint">Please enter your name (at least 2 characters).</span>
                             </div>
 
@@ -906,28 +925,16 @@
 
                             <div class="form-group">
                                 <label for="reviewTitle" class="label-required">Review Headline</label>
-                                <input
-                                    type="text"
-                                    id="reviewTitle"
-                                    name="reviewTitle"
-                                    class="form-control"
-                                    placeholder="Sum up your reading experience"
-                                    minlength="3"
-                                    required
-                                >
+                                <input type="text" id="reviewTitle" name="reviewTitle" class="form-control"
+                                    placeholder="Sum up your reading experience" minlength="3" required>
                                 <span class="field-hint">Please add a short headline (at least 3 characters).</span>
                             </div>
 
                             <div class="form-group">
                                 <label for="reviewComment" class="label-required">Your Review</label>
-                                <textarea
-                                    id="reviewComment"
-                                    name="reviewComment"
-                                    class="form-control"
-                                    placeholder="What stood out about the writing, pacing or ideas?"
-                                    minlength="10"
-                                    required
-                                ></textarea>
+                                <textarea id="reviewComment" name="reviewComment" class="form-control"
+                                    placeholder="What stood out about the writing, pacing or ideas?" minlength="10"
+                                    required></textarea>
                                 <span class="field-hint">Please write at least 10 characters for your review.</span>
                             </div>
 
@@ -1016,19 +1023,16 @@
                     </div>
 
                     <div>
-                        <form class="newsletter-form" action="#newsletterSection" method="get" onsubmit="return subscribeNewsletter();">
+                        <form class="newsletter-form" action="#newsletterSection" method="get"
+                            onsubmit="return subscribeNewsletter();">
                             <label for="newsletterEmail">Email address</label>
-                            <input
-                                type="email"
-                                id="newsletterEmail"
-                                name="email"
-                                placeholder="Enter your email address"
-                                required
-                            >
+                            <input type="email" id="newsletterEmail" name="email" placeholder="Enter your email address"
+                                required>
                             <button type="submit" class="btn btn-dark">Subscribe</button>
                         </form>
                         <p class="newsletter-note">
-                            Frontend demonstration only – no email address is stored or subscribed to a real mailing list.
+                            Frontend demonstration only – no email address is stored or subscribed to a real mailing
+                            list.
                         </p>
                         <div id="newsletterMessage" class="form-message"></div>
                     </div>
@@ -1096,4 +1100,5 @@
 
     <script src="js/script.js"></script>
 </body>
+
 </html>
